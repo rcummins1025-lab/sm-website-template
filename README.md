@@ -189,11 +189,22 @@ even with the same style. To choose yourself, add for example `"layout": { "hero
 | Part | Choices |
 |---|---|
 | `hero` | `split` (text + quote form), `photo` (big photo or drawn van), `offset` (photo on a color block with a seal), `soft` (rounded photo, wave edge) |
-| `services` | `list` (numbered rows), `columns` (two text columns), `tiles` (one big photo tile + smaller tiles), `feature` (one big service + a list) |
+| `services` | `list` (numbered rows), `columns` (two text columns), `tiles` (one big photo tile + smaller tiles), `feature` (one big service + a list), `photos` (equal photo cards, one per service) |
 | `reviews` | `feature` (one big quote + small ones), `wall` (mixed sizes), `dark` (three on a dark band) |
 | `owner` | `letter` (a note from the owner with signature), `portrait` (owner photo + quote), `truck` (truck photo with owner photo on top) |
 
 ---
+
+
+### Photo layouts, the work page, and "why people call"
+
+These are layout patterns. Colors still come from each shop's logo, and the words still come from that shop's config. Nothing here copies another company's text or photos.
+
+- **Photo hero:** when `photos.hero` is a real file and the layout is `photo`, the headline sits on the job photo. Buttons are "Get a free quote" and "See our work". The phone number stays in the header and on the phone sticky bar, plus a short "Or call" line under the buttons.
+- **Photo service cards:** set `layout.services` to `photos`. Each service can have its own `photo` file. Missing photos show the usual drawn placeholder.
+- **Why people call:** add `whyUs` (two to four `{ "title", "text" }` items). It shows as a simple three-column band. Leave it out and the band is not drawn.
+- **How it works, next to the form:** the three steps sit beside the quote form on the home page (when the form is not already in the hero) and on the contact page. Override the wording with `process`.
+- **Our work page:** if any job has a photo (or a before-and-after pair), the site gets `/work/` and an "Our work" menu link. A job can be `{ "src", "caption" }` or `{ "before", "after", "caption" }` for a drag-to-compare pair. Use real job photos, never stock.
 
 ## Try the examples
 

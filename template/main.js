@@ -1,4 +1,19 @@
 (function () {
+  // before/after photos: the range moves a clip on the "before" image
+  document.querySelectorAll('.compare').forEach(function (fig) {
+    var range = fig.querySelector('.compare-range');
+    var before = fig.querySelector('.compare-before');
+    if (!range || !before) return;
+    var img = before.querySelector('img');
+    var view = fig.querySelector('.compare-view');
+    var size = function () { if (img && view) img.style.width = view.clientWidth + 'px'; };
+    var sync = function () { before.style.width = range.value + '%'; };
+    range.addEventListener('input', sync);
+    window.addEventListener('resize', size);
+    size();
+    sync();
+  });
+
   // mobile menu
   var hdr = document.querySelector('.hdr');
   var btn = document.querySelector('.menu-btn');
@@ -47,10 +62,40 @@
           status.textContent = 'Thanks! We got your request and will be in touch soon.';
         })
         .catch(function () {
+  // before/after photos: the range moves a clip on the "before" image
+  document.querySelectorAll('.compare').forEach(function (fig) {
+    var range = fig.querySelector('.compare-range');
+    var before = fig.querySelector('.compare-before');
+    if (!range || !before) return;
+    var img = before.querySelector('img');
+    var view = fig.querySelector('.compare-view');
+    var size = function () { if (img && view) img.style.width = view.clientWidth + 'px'; };
+    var sync = function () { before.style.width = range.value + '%'; };
+    range.addEventListener('input', sync);
+    window.addEventListener('resize', size);
+    size();
+    sync();
+  });
+
           status.classList.add('err');
           status.textContent = 'Sorry, something went wrong. Please call us instead.';
         })
-        .finally(function () { submit.disabled = false; });
+        .finally(function () {
+  // before/after photos: the range moves a clip on the "before" image
+  document.querySelectorAll('.compare').forEach(function (fig) {
+    var range = fig.querySelector('.compare-range');
+    var before = fig.querySelector('.compare-before');
+    if (!range || !before) return;
+    var img = before.querySelector('img');
+    var view = fig.querySelector('.compare-view');
+    var size = function () { if (img && view) img.style.width = view.clientWidth + 'px'; };
+    var sync = function () { before.style.width = range.value + '%'; };
+    range.addEventListener('input', sync);
+    window.addEventListener('resize', size);
+    size();
+    sync();
+  });
+ submit.disabled = false; });
     });
   });
 })();

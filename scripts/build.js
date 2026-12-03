@@ -83,7 +83,11 @@ function loadConfig(file) {
   c.reviews = (c.reviews || []).filter((r) => r && r.text);
   c.faqs = c.faqs || [];
   c.highlights = c.highlights || [];
+  c.whyUs = (c.whyUs || []).filter((x) => x && x.title && x.text).slice(0, 4);
+  c.process = c.process || null;
   c.about = c.about || {};
+  c.photos = c.photos || { hero: '', owner: '', truck: '', jobs: [] };
+  c.hasWork = ((c.photos.jobs) || []).some((j) => j && (j.src || j.before || j.after));
   c.google = c.google || {};
   c.address = c.address || {};
   const digits = String(c.phone).replace(/\D/g, '');
@@ -274,7 +278,7 @@ function brandBlock(c, ctx, light = false) {
 }
 
 function header(c, ctx, page) {
-  const nav = [['/services/', 'Services'], ['/areas/', 'Service Areas'], ['/about/', 'About'], ['/contact/', 'Contact']];
+  const nav = [['/services/', 'Services'], ...(c.hasWork ? [['/work/', 'Work']] : []), ['/areas/', 'Service Areas'], ['/about/', 'About'], ['/contact/', 'Contact']];
   const cur = (href) => (page.path === href || (href !== '/' && page.path.startsWith(href)) ? ' aria-current="page"' : '');
   return `<header class="hdr">
   <div class="wrap hdr-in">
@@ -351,6 +355,32 @@ function kicker(c) {
   return `<p class="kicker"><span>${esc(c.tradeLabel)}</span><span>${esc(c.primaryTown)}, ${esc(c.state)}</span>${c.founded ? `<span>Since ${c.founded}</span>` : ''}</p>`;
 }
 
+/** Photo-style hero CTAs: quote + "see the work", with the phone as a text line.
+ *  The number stays in the header and the phone sticky bar, so the hero can lead with the photo. */
+function workHref(c) { return c.hasWork ? '/work/' : '#services'; }
+function photoHeroButtons(c) {
+  return `<div class="btn-row">
+    <a class="btn btn-accent btn-lg" href="#quote">Get a free quote ${icon('arrow')}</a>
+    <a class="btn btn-ghost btn-lg" href="${workHref(c)}">See our work</a>
+  </div>
+  <p class="hero-or">Or call <a href="tel:${c.tel}">${esc(c.phone)}</a></p>`;
+}
+
+function processSteps(c) {
+  const owner = c.about.ownerName && !c.isSample && !/sample/i.test(c.about.ownerName) ? firstName(c.about.ownerName) : '';
+  return c.process || [
+    { title: 'Tell us what you need', text: 'Name, phone, town and a few words about the job. Takes less than a minute.' },
+    { title: 'We get back to you fast', text: owner
+      ? `${owner} looks at every request. ${c.responseTime || 'We reply the same business day.'}`
+      : (c.responseTime || 'We reply the same business day, with a straight price.') },
+    { title: 'We do the work', text: 'You approve the price first. We show up, finish the job, and clean up.' },
+  ];
+}
+
+function stepsOl(c) {
+  return `<ol class="steps">${processSteps(c).map((s, i) => `<li class="step"><span class="step-n">${i + 1}</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></li>`).join('')}</ol>`;
+}
+
 function quoteForm(c, opts = {}) {
   const sel = opts.service || '';
   const townSel = opts.town || '';
@@ -416,7 +446,7 @@ function heroSection(c, ctx) {
     ${kicker(c)}
     <h1>${h1}</h1>
     ${sub ? `<p class="hero-sub">${esc(sub)}</p>` : ''}
-    ${callButtons(c)}
+    ${photoHeroButtons(c)}
     ${proof}
   </div>
 </section>`;
@@ -487,6 +517,16 @@ function trustSection(c) {
 </section>`;
 }
 
+function whyUsSection(c) {
+  if (c.whyUs.length < 2) return '';
+  return `<section class="sec sec-why" aria-labelledby="why-h">
+  <div class="wrap why-wrap">
+    ${secHead(c.whyEyebrow || 'Why people call', `<span id="why-h">${esc(c.whyTitle || `A small crew, close to home`)}</span>`, esc(c.whyLead || ''))}
+    <ul class="why">${c.whyUs.map((i) => `<li><h3>${esc(i.title)}</h3><p>${esc(i.text)}</p></li>`).join('')}</ul>
+  </div>
+</section>`;
+}
+
 function servicesBlock(c, ctx, list, opts = {}) {
   const L = opts.layout || c.layout.services;
   const town = opts.town ? ` <span class="vh">in ${esc(opts.town)}</span>` : '';
@@ -504,6 +544,21 @@ function servicesBlock(c, ctx, list, opts = {}) {
     <div class="tile-txt"><h3>${esc(first.name)}${town}</h3><p>${esc(first.short || '')}</p></div></article>
   ${rest.map((s) => `<article class="tile"><a href="/services/${s.slug}/" class="tile-link"><span class="vh">${esc(s.name)}</span></a><span class="tile-ic">${icon(s.icon || 'wrench')}</span><div class="tile-txt"><h3>${esc(s.name)}${town}</h3><p>${esc(s.short || '')}</p></div></article>`).join('')}
 </div>`;
+  }
+  if (L === 'photos') {
+    return `<ul class="svc-photos">${list.map((s, i) => {
+      const src = s.photo ? ctx.asset(s.photo) : ((c.photos.jobs || [])[i] || {}).src ? ctx.asset(c.photos.jobs[i].src) : '';
+      return `<li>
+        <article class="svc-photo">
+          <a class="svc-photo-media" href="/services/${s.slug}/" tabindex="-1" aria-hidden="true">${photo(c, ctx, 'job', { src, icon: s.icon, alt: s.name, tag: 'Add a job photo' })}</a>
+          <div class="svc-photo-txt">
+            <h3><a href="/services/${s.slug}/">${esc(s.name)}${town}</a></h3>
+            <p>${esc(s.short || '')}</p>
+            <a class="more" href="/services/${s.slug}/">See details ${icon('arrow')}</a>
+          </div>
+        </article>
+      </li>`;
+    }).join('')}</ul>`;
   }
   // feature: first service big, the rest as a compact list
   const [first, ...rest] = list;
@@ -617,21 +672,20 @@ function ownerSection(c, ctx, opts = {}) {
 function jobsSection(c, ctx) {
   const jobs = (c.photos && c.photos.jobs) || [];
   if (!jobs.length) return '';
-  return `<section class="sec sec-jobs" aria-labelledby="jobs-h"><div class="wrap">
+  const more = c.hasWork ? `<p class="jobs-more"><a href="/work/">See all the work ${icon('arrow')}</a></p>` : '';
+  return `<section class="sec sec-jobs" id="work" aria-labelledby="jobs-h"><div class="wrap">
   ${secHead('Recent work', `<span id="jobs-h">${esc(c.jobsTitle || `Jobs around ${c.regionName}`)}</span>`, '', 'split')}
   <div class="jobs n${Math.min(jobs.length, 4)}">${jobs.slice(0, 4).map((j, i) => photo(c, ctx, 'job', { src: j.src ? ctx.asset(j.src) : '', alt: j.caption || '', caption: j.caption, icon: j.icon || (c.services[i % c.services.length] || {}).icon })).join('')}</div>
+  ${more}
 </div></section>`;
 }
 
 function processSection(c) {
-  const steps = c.process || [
-    { title: 'Call or text', text: c.responseTime || 'We pick up during business hours and call back the same day.' },
-    { title: 'Get a price first', text: 'We look at the job and tell you the price before any work starts.' },
-    { title: 'We do the work and clean up', text: 'You see the finished job before we pack up the truck.' },
-  ];
+  // When the quote form sits on the home page, the steps sit next to it instead.
+  if (c.layout.hero !== 'split') return '';
   return `<section class="sec sec-process" aria-labelledby="how-h"><div class="wrap">
   ${secHead('How it works', `<span id="how-h">${esc(c.processTitle || 'Three steps, no runaround')}</span>`, '', 'split')}
-  <ol class="steps">${steps.map((s, i) => `<li class="step"><span class="step-n">${i + 1}</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></li>`).join('')}</ol>
+  ${stepsOl(c)}
 </div></section>`;
 }
 
@@ -654,15 +708,18 @@ function areaSection(c, opts = {}) {
 }
 
 function quoteSection(c) {
-  return `<section class="sec sec-quote" aria-labelledby="quote-h"><div class="wrap quote-grid">
+  const owner = c.about.ownerName && !c.isSample && !/sample/i.test(c.about.ownerName) ? firstName(c.about.ownerName) : '';
+  const sub = owner
+    ? `Goes to ${owner}. ${c.responseTime || 'We reply the same business day.'}`
+    : (c.responseTime || 'Takes about a minute. We reply the same business day.');
+  return `<section class="sec sec-quote" id="quote-sec" aria-labelledby="quote-h"><div class="wrap quote-grid quote-with-steps">
+  ${quoteCard(c, { title: 'Request a free quote', sub })}
   <div class="quote-txt">
-    <p class="eyebrow">Free quote</p>
-    <h2 id="quote-h">Tell us what's going on</h2>
-    <p class="lead">${esc(c.responseTime || 'We call back the same business day.')} If it can't wait, call.</p>
-    <a class="big-tel" href="tel:${c.tel}">${icon('phone')} ${esc(c.phone)}</a>
-    ${hoursDl(c, 'hours small')}
+    <p class="eyebrow">How it works</p>
+    <h2 id="quote-h">${esc(c.processTitle || 'Three steps, no runaround')}</h2>
+    <p class="lead">${esc(c.responseTime || 'We call back the same business day.')} If it can't wait, <a href="tel:${c.tel}">call ${esc(c.phone)}</a>.</p>
+    ${stepsOl(c)}
   </div>
-  ${quoteCard(c, { title: 'Request a quote', sub: 'Takes about 30 seconds.' })}
 </div></section>`;
 }
 
@@ -699,8 +756,10 @@ function crumbs(items) {
   return `<nav class="crumbs" aria-label="Breadcrumb"><ol>${items.map((it, i) => (i < items.length - 1 ? `<li><a href="${it.path}">${esc(it.name)}</a></li>` : `<li aria-current="page">${esc(it.name)}</li>`)).join('')}</ol></nav>`;
 }
 
-function pageHero(c, { crumbsList, eyebrow, title, lead, buttons = true, quoteHref = '/contact/#quote', aside = '' }) {
-  return `<section class="phero">
+function pageHero(c, { crumbsList, eyebrow, title, lead, buttons = true, quoteHref = '/contact/#quote', aside = '', ctx = null, photo = false }) {
+  const src = photo && ctx && ctx.photos.hero ? ctx.photos.hero : '';
+  return `<section class="phero${src ? ' has-img' : ''}">
+  ${src ? `<div class="phero-media"><img src="${esc(src)}" alt="" width="1600" height="900"></div>` : ''}
   <div class="wrap${aside ? ' phero-grid' : ''}"><div class="phero-txt">
     ${crumbsList ? crumbs(crumbsList) : ''}
     ${eyebrow ? `<p class="eyebrow">${esc(eyebrow)}</p>` : ''}
@@ -798,6 +857,7 @@ function homePage(c, ctx) {
   const S = {
     hero: () => heroSection(c, ctx),
     trust: () => trustSection(c),
+    why: () => whyUsSection(c),
     services: () => servicesSection(c, ctx),
     owner: () => ownerSection(c, ctx),
     jobs: () => jobsSection(c, ctx),
@@ -807,7 +867,12 @@ function homePage(c, ctx) {
     faq: () => (c.layout.hero === 'split' ? '' : quoteSection(c)) + faqSection(c.faqs),
     cta: () => ctaBand(c),
   };
-  page.body = c.preset.order.map((k) => (S[k] ? S[k]() : '')).filter(Boolean).join('\n');
+  const order = c.preset.order.slice();
+  if (c.whyUs.length && !order.includes('why')) {
+    const i = order.indexOf('trust');
+    order.splice(i >= 0 ? i + 1 : 1, 0, 'why');
+  }
+  page.body = order.map((k) => (S[k] ? S[k]() : '')).filter(Boolean).join('\n');
   page.schema = pageSchema(c, ctx, page, c.faqs.length ? [faqSchema(c.faqs)] : []);
   return page;
 }
@@ -817,7 +882,7 @@ function servicesIndex(c, ctx) {
   page.title = titleFor(c, `Services in ${c.primaryTown}, ${c.state}`);
   page.description = clip(`All ${lc(c.tradeLabel)} services from ${c.businessName}: ${listJoin(c.services.map((s) => s.name))}. Serving ${c.primaryTown}, ${c.state} and nearby. Call ${c.phone}.`);
   page.body = [
-    pageHero(c, { crumbsList: page.crumbs, eyebrow: 'Services', title: `${c.tradeLabel} services in ${c.primaryTown}, ${c.state}`, lead: c.tagline }),
+    pageHero(c, { crumbsList: page.crumbs, eyebrow: 'Services', title: `${c.tradeLabel} services in ${c.primaryTown}, ${c.state}`, lead: c.tagline, ctx, photo: true }),
     `<section class="sec"><div class="wrap">${servicesBlock(c, ctx, c.services)}</div></section>`,
     reviewsSection(c, { limit: 3 }),
     ctaBand(c),
@@ -921,7 +986,7 @@ function aboutPage(c, ctx) {
     { t: 'Your house, our mess to clean', s: 'Drop cloths down, floors covered, everything picked up.' },
   ];
   page.body = [
-    pageHero(c, { crumbsList: page.crumbs, eyebrow: 'About us', title: `A local ${c.trade} company you can actually reach`, lead: c.tagline }),
+    pageHero(c, { crumbsList: page.crumbs, eyebrow: 'About us', title: `A local ${c.trade} company you can actually reach`, lead: c.tagline, ctx, photo: true }),
     ownerSection(c, ctx, { full: true, force: true }),
     `<section class="sec sec-values"><div class="wrap">${secHead('How we work', 'What you can count on', '', 'split')}<ol class="values">${values.map((v, i) => `<li><span class="v-n">${pad2(i + 1)}</span><h3>${esc(v.t)}</h3><p>${esc(v.s)}</p></li>`).join('')}</ol></div></section>`,
     reviewsSection(c, { limit: 3, layout: 'row' }),
@@ -939,8 +1004,10 @@ function contactPage(c, ctx) {
   page.body = [
     pageHero(c, { crumbsList: page.crumbs, eyebrow: 'Contact', title: 'Get a free quote', lead: `Call, text or send the form. ${c.responseTime || ''}`.trim(), buttons: false }),
     `<section class="sec sec-pull"><div class="wrap contact-grid">
-      ${quoteCard(c, { title: 'Request a free quote', sub: 'Takes about 30 seconds.' })}
+      ${quoteCard(c, { title: 'Request a free quote', sub: c.responseTime || 'Takes about a minute.' })}
       <div class="info-card">
+        <h2>How it works</h2>
+        ${stepsOl(c)}
         <h2>Talk to us directly</h2>
         <a class="info-line big" href="tel:${c.tel}">${icon('phone')}<span><small>Call or text</small>${esc(c.phone)}</span></a>
         ${c.email ? `<a class="info-line" href="mailto:${esc(c.email)}">${icon('mail')}<span><small>Email</small>${esc(c.email)}</span></a>` : ''}
@@ -953,6 +1020,39 @@ function contactPage(c, ctx) {
     areaSection(c),
   ].join('\n');
   page.schema = pageSchema(c, ctx, page, [{ '@type': 'ContactPage', '@id': `${c.siteUrl}/contact/#contact`, url: `${c.siteUrl}/contact/`, mainEntity: { '@id': `${c.siteUrl}/#business` } }]);
+  return page;
+}
+
+function compareFigure(c, ctx, job) {
+  const before = job.before ? ctx.asset(job.before) : '';
+  const after = job.after ? ctx.asset(job.after) : '';
+  if (!before || !after) return '';
+  const cap = esc(job.caption || 'Before and after');
+  return `<figure class="compare">
+  <div class="compare-view">
+    <img class="compare-after" src="${esc(after)}" alt="After: ${cap}">
+    <div class="compare-before"><img src="${esc(before)}" alt="Before: ${cap}"></div>
+    <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after">
+  </div>
+  <figcaption>${cap}<span>Drag to compare</span></figcaption>
+</figure>`;
+}
+
+function workPage(c, ctx) {
+  const jobs = (c.photos.jobs || []).filter((j) => j && (j.src || (j.before && j.after)));
+  const page = { path: '/work/', crumbs: [{ name: 'Home', path: '/' }, { name: 'Our work', path: '/work/' }] };
+  page.title = titleFor(c, `Our work in ${c.primaryTown}, ${c.state}`);
+  page.description = clip(`Recent ${lc(c.tradeLabel)} jobs from ${c.businessName} in ${c.primaryTown}, ${c.state} and nearby towns. Real work, not stock photos.`);
+  const items = jobs.map((j, i) => {
+    if (j.before && j.after) return `<li>${compareFigure(c, ctx, j)}</li>`;
+    return `<li class="work-item">${photo(c, ctx, 'job', { src: j.src ? ctx.asset(j.src) : '', alt: j.caption || '', caption: j.caption, icon: j.icon || (c.services[i % c.services.length] || {}).icon })}</li>`;
+  }).join('');
+  page.body = [
+    pageHero(c, { crumbsList: page.crumbs, eyebrow: 'Our work', title: c.jobsTitle || `Jobs around ${c.regionName}`, lead: `Work we have done in ${c.primaryTown} and nearby towns.`, quoteHref: '/contact/#quote', ctx, photo: true }),
+    `<section class="sec sec-work"><div class="wrap"><ul class="work-grid">${items}</ul></div></section>`,
+    ctaBand(c, `Want work like this at your place?`, `Call ${c.shortName} or send a short note. ${c.responseTime || ''}`.trim()),
+  ].join('\n');
+  page.schema = pageSchema(c, ctx, page, []);
   return page;
 }
 
@@ -1020,7 +1120,7 @@ function build(opts) {
     truck: copyAsset(c, photos.truck, outDir, 'truck'),
   };
 
-  const pages = [homePage(c, ctx), servicesIndex(c, ctx), ...c.services.map((s) => servicePage(c, ctx, s)), areasIndex(c, ctx), ...c.towns.map((t, i) => townPage(c, ctx, t, i)), aboutPage(c, ctx), contactPage(c, ctx), notFoundPage(c)];
+  const pages = [homePage(c, ctx), servicesIndex(c, ctx), ...c.services.map((s) => servicePage(c, ctx, s)), areasIndex(c, ctx), ...c.towns.map((t, i) => townPage(c, ctx, t, i)), aboutPage(c, ctx), contactPage(c, ctx), ...(c.hasWork ? [workPage(c, ctx)] : []), notFoundPage(c)];
 
   for (const p of pages) {
     const file = p.path.endsWith('.html') ? path.join(outDir, p.path) : path.join(outDir, p.path, 'index.html');
