@@ -42,7 +42,7 @@
       submit.disabled = true;
       fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
         .then(function (r) {
-          if (!r.ok) throw new Error(r.status);
+          if (!r.ok) throw new Error(r.status);   // 4xx/5xx: never say "thanks" when the lead did not arrive
           form.reset();
           status.textContent = 'Thanks! We got your request and will be in touch soon.';
         })
