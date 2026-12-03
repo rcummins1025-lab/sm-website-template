@@ -89,8 +89,16 @@ function loadConfig(file) {
   const digits = String(c.phone).replace(/\D/g, '');
   c.tel = '+' + (digits.length === 10 ? '1' + digits : digits);
   const ep = String(c.formEndpoint || '').trim();
-  c.formLive = /^https:\/\//.test(ep) && !/placeholder|example\.(com|org)/i.test(ep);
+  // A real endpoint is an https:// address, or a same-site path like /api/request (the
+  // Cloudflare Pages Function in functions/api/request.js, which holds the form key).
+  c.formLive = (/^https:\/\//.test(ep) || /^\/[A-Za-z0-9/_-]+$/.test(ep)) && !/placeholder|example\.(com|org)/i.test(ep);
   c.formAction = c.formLive ? ep : '#';
+  // Consent line shown next to the required checkbox. The exact words and the version must be
+  // registered in the Command Center (consent_copy) BEFORE the form goes live. See docs/lead-form.md.
+  c.consent = Object.assign({ version: '', text: '' }, c.consent || {});
+  c.consent.text = String(c.consent.text || '').trim() || `I agree to be contacted by ${c.businessName} about this request by phone, text, or email. Message and data rates may apply.`;
+  // Optional "How many units?" select, for trades the Command Center prices per unit (mini-splits).
+  c.formUnits = !!(c.form && c.form.units);
   c.year = new Date().getFullYear();
   c.founded = c.about.founded || (c.yearsInBusiness ? c.year - c.yearsInBusiness : null);
 
@@ -367,7 +375,10 @@ function quoteForm(c, opts = {}) {
         <option>Something else</option>
       </select></div>
   </div>
+  ${c.formUnits ? `<div class="f"><label for="q-units">How many units? <span class="opt">(optional)</span></label>
+      <select id="q-units" name="units"><option value="">Not sure</option>${[1, 2, 3, 4, 5, 6].map((n) => `<option value="${n}">${n}</option>`).join('')}<option value="7">7 or more</option></select></div>` : ''}
   <div class="f"><label for="q-msg">What's going on? <span class="opt">(optional)</span></label><textarea id="q-msg" name="message" rows="3" placeholder="A few words about the job"></textarea></div>
+  <div class="f f-consent"><label class="consent" for="q-consent"><input id="q-consent" name="consent" type="checkbox" value="yes" required><span>${esc(c.consent.text)}</span></label></div>
   <button class="btn btn-accent btn-lg btn-block" type="submit">Send my request ${icon('arrow')}</button>
   <p class="f-fine">${c.responseTime ? esc(c.responseTime) + ' ' : ''}Rather talk? <a href="tel:${c.tel}">Call ${esc(c.phone)}</a>.</p>
   <div class="f-status" role="status" aria-live="polite"></div>
@@ -982,6 +993,8 @@ const minCss = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n\s*/g, '\n')
 // ---------- main ----------
 function build(opts) {
   const c = loadConfig(opts.config);
+  // A mockup is for looking at, so its form never sends anything, whatever formEndpoint says.
+  if (opts.mockup) { c.formLive = false; c.formAction = '#'; }
   const outDir = path.resolve(ROOT, opts.out);
   if (outDir === ROOT || !outDir.startsWith(ROOT + path.sep)) throw new Error(`Refusing to write outside the project folder: ${outDir}`);
   fs.rmSync(outDir, { recursive: true, force: true });
@@ -1027,7 +1040,8 @@ function build(opts) {
     console.log(`  → ${path.relative(ROOT, outDir)}/`);
     console.log(`  style: ${c.style} · hero: ${c.layout.hero} · services: ${c.layout.services} · reviews: ${c.layout.reviews} · owner: ${c.layout.owner}`);
     console.log(`  colors: primary ${c.theme.primary} (${c.colorSource}) · accent ${c.theme.accent} · dark ${c.theme.dark}`);
-    if (!c.formLive) console.log('  ! formEndpoint is a placeholder. The quote form will NOT send anything yet.');
+    if (!c.formLive) console.log('  ! formEndpoint is a placeholder (or this is a mockup). The quote form will NOT send anything yet.');
+    else if (!c.consent.version) console.log('  ! formEndpoint is live but consent.version is empty. Register the consent wording in the Command Center first (docs/lead-form.md).');
     if (c.siteUrl.includes('example.')) console.log('  ! siteUrl is still example.com. Set the real domain before going live.');
     if (c.reviews.some((r) => r.sample)) console.log('  ! Using SAMPLE reviews. Replace with real Google reviews.');
     const missing = ['owner', 'truck'].filter((k) => !ctx.photos[k]);

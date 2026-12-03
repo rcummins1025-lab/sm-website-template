@@ -111,9 +111,19 @@ Before going live, make sure `siteUrl`, `formEndpoint` and the reviews are all r
 
 ### Turning on the quote form
 
-The form does **not** send anything until you put a real form address in `formEndpoint`
-(for example from Formspree, Web3Forms or Basin — it must start with `https://`).
-Until then, pressing "Send" just shows a "preview mode" message.
+The form does **not** send anything until `formEndpoint` is real. Until then, pressing "Send" just shows a "preview mode" message,
+and a **mockup** build never sends, whatever the setting is.
+
+For Service Momentum clients, set `"formEndpoint": "/api/request"`. That is the Cloudflare Pages Function in
+`functions/api/request.js`, which adds the client's own form key on the server and sends the lead to the Command Center.
+The browser never sees the key. Full steps, setting names and gaps: [docs/lead-form.md](docs/lead-form.md).
+The form has a required, un-ticked consent box. Its words come from `consent.text` (default: "I agree to be contacted by
+<business> about this request by phone, text, or email. Message and data rates may apply.") and must match what is registered
+in the Command Center.
+
+(An `https://` address from another form service also still works, but then leads do **not** reach the Command Center.)
+
+Tests: `npm test`.
 
 ---
 

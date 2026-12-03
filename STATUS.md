@@ -11,7 +11,7 @@ Fill in one `site.config.json` and `node scripts/build.js` builds the whole stat
 - Built Dec 1, 2026 by Claude Code. Saved to this repo Dec 3, 2026.
 - Tested ONLY on fake example businesses (Summit Air HVAC, Clearwater Mini-Split, Ridgeline Plumbing).
 - NOT yet used for any real client. Gavin's and Kyle's sites were hand-built before this template existed.
-- Quote form sends nothing until `formEndpoint` is a real URL (preview mode otherwise).
+- Quote form sends nothing until `formEndpoint` is real (preview mode otherwise). Mockups never send.
 
 ## What is done
 - Build script, 4 looks (styles), layouts, schema/SEO, mockup mode (noindex + "Preview" banner), checker, example screenshots.
@@ -26,3 +26,6 @@ Fill in one `site.config.json` and `node scripts/build.js` builds the whole stat
 - Nothing here is deployed. No real client data lives in this repo. Keep it that way:
   real client configs go in `clients/` which is git-ignored.
 - Examples are fake and labelled as such. Do not put real customer names, reviews, or phone numbers in `examples/`.
+
+## Open PRs (all UNMERGED)
+- Form to Command Center (`feat/form-to-command-center`): consent box, `/api/request` Pages Function, tests.

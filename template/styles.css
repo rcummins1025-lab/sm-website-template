@@ -172,6 +172,9 @@ ul,ol{margin:0;padding:0;list-style:none}
 .qform textarea{min-height:92px;resize:vertical}
 .qform input:focus,.qform select:focus,.qform textarea:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 3px var(--p-100)}
 .qform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.qform .f-consent{margin-bottom:12px}
+.qform label.consent{display:flex;gap:10px;align-items:flex-start;font-size:.84rem;font-weight:500;line-height:1.4;color:var(--muted)}
+.qform label.consent input{width:22px;min-width:22px;height:22px;min-height:22px;padding:0;margin:1px 0 0;appearance:auto;-webkit-appearance:checkbox;accent-color:var(--p)}
 .qform button{margin-top:4px}
 .f-fine{font-size:.84rem;color:var(--muted);margin:12px 0 0;text-align:center}
 .f-fine a{white-space:nowrap}
