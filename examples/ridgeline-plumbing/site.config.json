@@ -9,7 +9,7 @@
   "style": "rugged",
   "layout": {
     "hero": "photo",
-    "services": "list",
+    "services": "photos",
     "reviews": "dark",
     "owner": "truck"
   },
@@ -53,7 +53,7 @@
   },
   "responseTime": "Same-day service on most calls before 2 PM.",
   "yearsInBusiness": 15,
-  "licenseLine": "Licensed & insured · Albany Co. Plumbing Lic. #SAMPLE-0000",
+  "licenseLine": "Licensed & insured \u00b7 Albany Co. Plumbing Lic. #SAMPLE-0000",
   "highlights": [
     "Price agreed before we start",
     "Camera footage of your line, yours to keep",
@@ -86,24 +86,30 @@
     "reviewCount": 212
   },
   "photos": {
-    "hero": "",
+    "hero": "photos/hero.jpg",
     "owner": "",
     "truck": "",
     "jobs": [
       {
-        "src": "",
+        "src": "photos/job-sewer.jpg",
         "caption": "Main line root cut, Delmar",
         "icon": "pipe"
       },
       {
-        "src": "",
+        "src": "photos/job-heater.jpg",
         "caption": "50-gal water heater swap, Colonie",
         "icon": "tank"
       },
       {
-        "src": "",
+        "src": "photos/job-camera.jpg",
         "caption": "Sewer camera inspection, Troy",
         "icon": "camera"
+      },
+      {
+        "before": "photos/drain-before.jpg",
+        "after": "photos/drain-after.jpg",
+        "caption": "Kitchen drain, Guilderland",
+        "icon": "pipe"
       }
     ]
   },
@@ -129,7 +135,8 @@
           "q": "Do you use chemicals?",
           "a": "No. Chemical openers eat old pipes. We use cable machines and, for main lines, a hydro-jetter."
         }
-      ]
+      ],
+      "photo": "photos/job-sewer.jpg"
     },
     {
       "name": "Sewer Camera Inspection",
@@ -141,7 +148,8 @@
         "Footage emailed to you",
         "Locating for any dig spot",
         "Good before buying an older house"
-      ]
+      ],
+      "photo": "photos/job-heater.jpg"
     },
     {
       "name": "Water Heater Repair & Replacement",
@@ -153,7 +161,8 @@
         "Tankless descaling and repair",
         "Haul-away of the old tank",
         "Permits handled where needed"
-      ]
+      ],
+      "photo": "photos/job-camera.jpg"
     },
     {
       "name": "Leak & Pipe Repair",
@@ -165,7 +174,8 @@
         "Frozen and burst pipes",
         "Shut-off valve replacement",
         "Clean patch-and-repair"
-      ]
+      ],
+      "photo": "photos/drain-after.jpg"
     },
     {
       "name": "Main Line & Root Cutting",
@@ -240,5 +250,36 @@
     ],
     "signature": "Mike K."
   },
-  "formEndpoint": "PLACEHOLDER_FORM_ENDPOINT"
+  "formEndpoint": "PLACEHOLDER_FORM_ENDPOINT",
+  "whyTitle": "A two-truck shop, not a call center",
+  "whyLead": "Most of the work still comes from neighbors telling neighbors. That only lasts if we show up and leave the place clean.",
+  "whyUs": [
+    {
+      "title": "Local, every day",
+      "text": "We are based off Central Ave in Albany. The same two trucks cover these towns all week, not a crew that drives in from two counties over."
+    },
+    {
+      "title": "Neighbors send neighbors",
+      "text": "A lot of our calls start with \"so-and-so said to call you.\" We keep that going by agreeing on a price first and finishing the job we quoted."
+    },
+    {
+      "title": "We stick to plumbing",
+      "text": "Drains, water heaters, cameras and the main line. We do not try to be every trade at once, so the trucks stay stocked for the work we actually do."
+    }
+  ],
+  "processTitle": "From the first call to a dry floor",
+  "process": [
+    {
+      "title": "Send a short note, or call",
+      "text": "Name, phone, town and what is going on. If water is on the floor, call and we will try to get there the same day."
+    },
+    {
+      "title": "A price before we start",
+      "text": "Mike or one of the techs looks it over and tells you the number first. The bill matches it."
+    },
+    {
+      "title": "We fix it and clean up",
+      "text": "Parts come off the truck when we can. You see the finished work before we leave."
+    }
+  ]
 }

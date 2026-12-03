@@ -31,3 +31,9 @@ Fill in one `site.config.json` and `node scripts/build.js` builds the whole stat
 - Form to Command Center (`feat/form-to-command-center`): consent box, `/api/request` Pages Function, tests.
 - One-step publish (`feat/cloudflare-publish`, stacked on the form PR): `scripts/publish.js`, safe by default, plan only unless `--deploy --yes`.
 - Onboarding auto-fill lives in the Command Center repo: `zentradesk-middleware` PR #106 (download a starting `site.config.json` from a client's onboarding answers; read-only, not merged).
+
+- Layout patterns from a local-site study (`feat/layout-from-study`, stacked on the publish PR):
+  photo hero with “see our work”, photo service cards, a “why people call” band,
+  how-it-works beside the quote form, and a /work page with optional before/after.
+  Colors still come from each shop's logo. No text or photos were copied from the
+  site that was studied. Unmerged.

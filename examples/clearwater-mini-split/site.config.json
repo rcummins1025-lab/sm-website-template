@@ -9,7 +9,7 @@
   "style": "clean-fresh",
   "layout": {
     "hero": "soft",
-    "services": "tiles",
+    "services": "photos",
     "reviews": "wall",
     "owner": "portrait"
   },
@@ -26,24 +26,25 @@
   "servicesIntro": "We only work on ductless units. That's the whole business.",
   "ogImage": "og.png",
   "photos": {
-    "hero": "",
+    "hero": "photos/hero.jpg",
     "owner": "",
     "truck": "",
     "jobs": [
       {
-        "src": "",
-        "caption": "Blower wheel before cleaning, Falmouth",
+        "before": "photos/wheel-before.jpg",
+        "after": "photos/wheel-after.jpg",
+        "caption": "Blower wheel, Falmouth",
         "icon": "fan"
       },
       {
-        "src": "",
-        "caption": "Same wheel after, Falmouth",
-        "icon": "sparkle"
-      },
-      {
-        "src": "",
+        "src": "photos/condenser.jpg",
         "caption": "Condenser rinse, Cape Elizabeth",
         "icon": "droplet"
+      },
+      {
+        "src": "photos/house-side.jpg",
+        "caption": "Wall units, South Portland",
+        "icon": "snowflake"
       }
     ]
   },
@@ -74,7 +75,7 @@
   },
   "responseTime": "We text back within 2 hours.",
   "yearsInBusiness": 6,
-  "licenseLine": "Fully insured · Maine-based, owner-operated",
+  "licenseLine": "Fully insured \u00b7 Maine-based, owner-operated",
   "hours": [
     {
       "days": [
@@ -122,7 +123,8 @@
           "q": "Is it messy?",
           "a": "No. We use drop cloths and a sealed cleaning bag that hangs under the unit, so the dirty water goes in the bag, not on your wall."
         }
-      ]
+      ],
+      "photo": "photos/house-side.jpg"
     },
     {
       "name": "Mold & Odor Treatment",
@@ -134,7 +136,8 @@
         "Full blower and coil wash",
         "Anti-microbial treatment",
         "Tips to keep it from coming back"
-      ]
+      ],
+      "photo": "photos/wheel-after.jpg"
     },
     {
       "name": "Outdoor Unit Cleaning",
@@ -146,7 +149,8 @@
         "Clear debris and check clearance",
         "Visual check of wiring and line set",
         "Check for proper mounting and drainage"
-      ]
+      ],
+      "photo": "photos/condenser.jpg"
     },
     {
       "name": "Yearly Maintenance Plan",
@@ -158,7 +162,8 @@
         "Priority scheduling",
         "Discount on every head cleaned",
         "Service history kept on file"
-      ]
+      ],
+      "photo": "photos/hero.jpg"
     }
   ],
   "highlights": [
@@ -241,5 +246,21 @@
       "Mini-splits are in half the houses in Portland now, and most have never had a real cleaning. Clearwater started in 2020 to fix that, with clear prices and before and after photos on every job."
     ]
   },
-  "formEndpoint": "PLACEHOLDER_FORM_ENDPOINT"
+  "formEndpoint": "PLACEHOLDER_FORM_ENDPOINT",
+  "whyTitle": "Why houses on this coast keep us on the calendar",
+  "whyLead": "Mini-splits in Maine houses work hard. A careful clean once a year is usually cheaper than a breakdown in July.",
+  "whyUs": [
+    {
+      "title": "This is the work we do",
+      "text": "We clean mini-splits. That is the job. The tools and the schedule are set up for it, so a regular tune-up does not get squeezed in around other trades."
+    },
+    {
+      "title": "You can see the difference",
+      "text": "We show you the blower wheel and the drain before and after, so you are not taking our word for it."
+    },
+    {
+      "title": "We stay in these towns",
+      "text": "Portland, Falmouth, Cape Elizabeth and the towns next door. Same roads, same houses, year after year."
+    }
+  ]
 }

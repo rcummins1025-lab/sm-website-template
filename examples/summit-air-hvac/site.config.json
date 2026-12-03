@@ -26,22 +26,22 @@
   "servicesIntro": "Six things, done by the same three trucks. If it heats or cools a Vermont house, we probably work on it.",
   "ogImage": "og.png",
   "photos": {
-    "hero": "",
+    "hero": "photos/hero.jpg",
     "owner": "",
     "truck": "",
     "jobs": [
       {
-        "src": "",
+        "src": "photos/heat-pump.jpg",
         "caption": "Cold-climate heat pump, Williston",
         "icon": "fan"
       },
       {
-        "src": "",
+        "src": "photos/boiler.jpg",
         "caption": "Oil boiler swap, Shelburne",
         "icon": "flame"
       },
       {
-        "src": "",
+        "src": "photos/fall-house.jpg",
         "caption": "Fall tune-up, Essex Junction",
         "icon": "calendarCheck"
       }
@@ -74,7 +74,7 @@
   },
   "responseTime": "We reply within 1 business hour.",
   "yearsInBusiness": 12,
-  "licenseLine": "Licensed & fully insured · VT Lic. #SAMPLE-00000",
+  "licenseLine": "Licensed & fully insured \u00b7 VT Lic. #SAMPLE-00000",
   "highlights": [
     "Flat-rate price before we start",
     "Most visits booked same week",
@@ -250,5 +250,21 @@
       "We started in 2014 with one van. Most of our work still comes from neighbors telling neighbors, which keeps us honest about prices and about showing up when we said we would."
     ]
   },
-  "formEndpoint": "PLACEHOLDER_FORM_ENDPOINT"
+  "formEndpoint": "PLACEHOLDER_FORM_ENDPOINT",
+  "whyTitle": "Twelve winters of the same three trucks",
+  "whyLead": "A small heating and cooling shop on the Burlington side of the county. The person who answers usually knows your system.",
+  "whyUs": [
+    {
+      "title": "We live here too",
+      "text": "The shop is in Burlington. Williston, Shelburne and Essex Junction are regular Tuesday routes, not a special trip."
+    },
+    {
+      "title": "A price you see first",
+      "text": "We tell you the number before we start. Install or repair, the bill is the number you approved."
+    },
+    {
+      "title": "Heat and cool, that is it",
+      "text": "Furnaces, boilers, heat pumps and AC. We keep the list short so the trucks carry the parts that actually get used."
+    }
+  ]
 }
