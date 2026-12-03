@@ -102,7 +102,9 @@ The finished site is in the `dist` folder.
 
 ### Putting it on Cloudflare Pages (later, when the client says yes)
 
-Make a Cloudflare Pages project and use:
+**One step:** `npm run publish:site -- clients/joes-plumbing` plans it, and `--deploy --yes` uploads it. See [docs/publish.md](docs/publish.md).
+
+Or by hand, make a Cloudflare Pages project and use:
 
 - **Build command:** `node scripts/build.js clients/joes-plumbing --out dist`
 - **Output folder:** `dist`
