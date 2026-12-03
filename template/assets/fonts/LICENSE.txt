@@ -1,0 +1,15 @@
+Fonts in this folder are Latin subsets of the original free fonts (from Google Fonts).
+Each line shows the font, its copyright, and its license (SIL Open Font License 1.1 or Apache License 2.0).
+
+oswald.woff2 — Oswald. Copyright 2016 The Oswald Project Authors (https://github.com/googlefonts/OswaldFont) License: SIL Open Font License 1.1.
+archivo.woff2 — Archivo. Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo) License: SIL Open Font License 1.1.
+fraunces.woff2 — Fraunces. Copyright 2020 The Fraunces Project Authors (github.com/undercasetype/Fraunces) License: SIL Open Font License 1.1.
+fraunces-italic.woff2 — Fraunces. Copyright 2020 The Fraunces Project Authors (github.com/undercasetype/Fraunces) License: SIL Open Font License 1.1.
+franklin.woff2 — Libre Franklin. Copyright 2020 The Libre Franklin Project Authors (https://github.com/googlefonts/Libre-Franklin) License: SIL Open Font License 1.1.
+fredoka.woff2 — Fredoka. Copyright 2016 The Fredoka Project Authors (https://github.com/hafontia/Fredoka-One) License: SIL Open Font License 1.1.
+nunito-sans.woff2 — Nunito Sans. Copyright 2016 The Nunito Sans Project Authors (https://github.com/Fonthausen/NunitoSans) License: SIL Open Font License 1.1.
+bricolage.woff2 — Bricolage Grotesque. Copyright 2022 The Bricolage Grotesque Project Authors (https://github.com/ateliertriay/bricolage) License: SIL Open Font License 1.1.
+jakarta.woff2 — Plus Jakarta Sans. Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans) License: SIL Open Font License 1.1.
+caveat.woff2 — Caveat. Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat) License: SIL Open Font License 1.1.
+marker.woff2 — Permanent Marker. Copyright (c) 2010 by Font Diner, Inc. All rights reserved. License: Apache License 2.0.
+homemade.woff2 — Homemade Apple. Copyright (c) 2010 by Font Diner, Inc. All rights reserved. License: Apache License 2.0.

@@ -1,0 +1,244 @@
+{
+  "_note": "FAKE SAMPLE BUSINESS for demos. Not a real company. Phone numbers use the fake 555-01xx range.",
+  "isSample": true,
+  "businessName": "Ridgeline Plumbing & Drain",
+  "shortName": "Ridgeline",
+  "trade": "Plumbing",
+  "tradeLabel": "Plumbing & Drains",
+  "schemaType": "Plumber",
+  "style": "rugged",
+  "layout": {
+    "hero": "photo",
+    "services": "list",
+    "reviews": "dark",
+    "owner": "truck"
+  },
+  "brand": {
+    "logo": "logo.png",
+    "logoHasName": false,
+    "primary": "",
+    "accent": ""
+  },
+  "tagline": "Plumbing, drain cleaning and water heaters for the Capital Region.",
+  "heroHeadline": "Clogged, leaking, or no hot water? We're 20 minutes out.",
+  "heroSubhead": "Two trucks, both stocked with cable machines, a sewer camera and common parts. Based off Central Ave in Albany since 2011.",
+  "servicesTitle": "Plumbing and drain work",
+  "servicesIntro": "Residential only. Kitchens, basements, main lines and everything between.",
+  "ogImage": "og.png",
+  "siteUrl": "https://www.example.net",
+  "phone": "(518) 555-0163",
+  "email": "office@example.net",
+  "address": {
+    "street": "",
+    "city": "Albany",
+    "state": "NY",
+    "zip": "12206"
+  },
+  "primaryTown": "Albany",
+  "state": "NY",
+  "regionName": "the Capital Region",
+  "serviceTowns": [
+    "Schenectady",
+    "Troy",
+    "Colonie",
+    "Guilderland",
+    "Delmar",
+    "Latham",
+    "Niskayuna",
+    "Clifton Park"
+  ],
+  "townNotes": {
+    "Troy": "Lots of 1900s row houses with cast-iron stacks. We camera the line before we quote a repair.",
+    "Delmar": "Older clay sewer laterals and big maple roots. Root cutting is half our Delmar work."
+  },
+  "responseTime": "Same-day service on most calls before 2 PM.",
+  "yearsInBusiness": 15,
+  "licenseLine": "Licensed & insured · Albany Co. Plumbing Lic. #SAMPLE-0000",
+  "highlights": [
+    "Price agreed before we start",
+    "Camera footage of your line, yours to keep",
+    "Two trucks, local techs"
+  ],
+  "hours": [
+    {
+      "days": [
+        "Mo",
+        "Tu",
+        "We",
+        "Th",
+        "Fr"
+      ],
+      "opens": "07:00",
+      "closes": "18:00"
+    },
+    {
+      "days": [
+        "Sa"
+      ],
+      "opens": "08:00",
+      "closes": "14:00"
+    }
+  ],
+  "hoursNote": "After-hours calls for active leaks and sewer backups.",
+  "google": {
+    "profileUrl": "https://www.google.com/maps/search/?api=1&query=Sample+Plumbing+Albany+NY",
+    "rating": 4.8,
+    "reviewCount": 212
+  },
+  "photos": {
+    "hero": "",
+    "owner": "",
+    "truck": "",
+    "jobs": [
+      {
+        "src": "",
+        "caption": "Main line root cut, Delmar",
+        "icon": "pipe"
+      },
+      {
+        "src": "",
+        "caption": "50-gal water heater swap, Colonie",
+        "icon": "tank"
+      },
+      {
+        "src": "",
+        "caption": "Sewer camera inspection, Troy",
+        "icon": "camera"
+      }
+    ]
+  },
+  "jobsTitle": "Last month's jobs",
+  "services": [
+    {
+      "name": "Drain Cleaning",
+      "icon": "pipe",
+      "short": "Kitchen, tub and floor drains cleared with a cable machine, not chemicals.",
+      "intro": "Most clogs are grease, hair or roots. We run a cable machine sized to the pipe, clear it fully, and run water to prove it drains before we leave.",
+      "details": [
+        "Kitchen, bath, laundry and floor drains",
+        "Cable machines sized to the pipe",
+        "No harsh chemicals",
+        "Flat price for most single drains"
+      ],
+      "faqs": [
+        {
+          "q": "How much does drain cleaning cost?",
+          "a": "Most single-drain clogs are a flat price we give you on the phone. Main lines are priced after we see where the clog is."
+        },
+        {
+          "q": "Do you use chemicals?",
+          "a": "No. Chemical openers eat old pipes. We use cable machines and, for main lines, a hydro-jetter."
+        }
+      ]
+    },
+    {
+      "name": "Sewer Camera Inspection",
+      "icon": "camera",
+      "short": "See what's in your main line before anyone digs.",
+      "intro": "We push a waterproof camera down the line and show you the video live. You get the footage and a plain-English note on what we found.",
+      "details": [
+        "Live video on a screen next to you",
+        "Footage emailed to you",
+        "Locating for any dig spot",
+        "Good before buying an older house"
+      ]
+    },
+    {
+      "name": "Water Heater Repair & Replacement",
+      "icon": "tank",
+      "short": "Tank and tankless heaters fixed or swapped, usually in one day.",
+      "intro": "No hot water is a same-day call for us. We carry common parts and 40 and 50 gallon tanks, so most swaps are done the day you call.",
+      "details": [
+        "Gas and electric tanks",
+        "Tankless descaling and repair",
+        "Haul-away of the old tank",
+        "Permits handled where needed"
+      ]
+    },
+    {
+      "name": "Leak & Pipe Repair",
+      "icon": "droplet",
+      "short": "Burst, pinhole and slab leaks found and fixed.",
+      "intro": "We find the leak, show you where it is, and fix that section. Copper, PEX and old galvanized.",
+      "details": [
+        "Copper, PEX and galvanized",
+        "Frozen and burst pipes",
+        "Shut-off valve replacement",
+        "Clean patch-and-repair"
+      ]
+    },
+    {
+      "name": "Main Line & Root Cutting",
+      "icon": "wrench",
+      "short": "Root intrusions cut and the main line cleared out to the street.",
+      "intro": "Older clay and cast-iron laterals in the Capital Region fill with roots. We cut them out, camera the line, and tell you honestly whether it needs a liner or replacement.",
+      "details": [
+        "Root cutting heads up to 6 inch",
+        "Camera check after every cut",
+        "Yearly maintenance pricing",
+        "Honest repair-or-replace advice"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Which towns do you cover?",
+      "a": "Albany, Schenectady, Troy, Colonie, Guilderland, Delmar, Latham, Niskayuna and Clifton Park. Call if you're nearby."
+    },
+    {
+      "q": "Do you charge a trip fee?",
+      "a": "There's a flat service-call fee that goes toward the repair if you go ahead with it."
+    },
+    {
+      "q": "Can you come today?",
+      "a": "Most calls that come in before 2 PM on a weekday get a same-day visit."
+    },
+    {
+      "q": "Are you licensed?",
+      "a": "Yes. Licensed in Albany County and fully insured. We'll send proof before we start."
+    }
+  ],
+  "reviews": [
+    {
+      "name": "Sample Reviewer J.",
+      "town": "Delmar",
+      "stars": 5,
+      "sample": true,
+      "text": "Basement drain backed up on a Saturday. They came out the same afternoon, cut the roots and showed me the camera footage after."
+    },
+    {
+      "name": "Sample Reviewer K.",
+      "town": "Colonie",
+      "stars": 5,
+      "sample": true,
+      "text": "Water heater died Tuesday morning, new one in by 3. Price on the phone matched the bill."
+    },
+    {
+      "name": "Sample Reviewer L.",
+      "town": "Troy",
+      "stars": 5,
+      "sample": true,
+      "text": "Mike walked me through the camera video and told me the line had years left. Another company wanted to dig it up."
+    },
+    {
+      "name": "Sample Reviewer M.",
+      "town": "Schenectady",
+      "stars": 4,
+      "sample": true,
+      "text": "Showed up in the window they gave. Fixed a leak under the kitchen sink and replaced both shut-offs."
+    }
+  ],
+  "about": {
+    "ownerName": "Mike Kowalczyk",
+    "ownerTitle": "Owner & master plumber",
+    "founded": 2011,
+    "homeHeading": "Mike's been under Albany sinks since 2011",
+    "note": "I spent ten years plumbing for a big outfit before starting Ridgeline with one truck. We're up to two now. I still run calls most days, and my brother-in-law runs the other truck.",
+    "story": [
+      "Ridgeline Plumbing & Drain is a two-truck, owner-run plumbing shop in Albany, New York. We do residential plumbing and drain work across the Capital Region.",
+      "Mike started Ridgeline in 2011 after ten years with a larger company. The idea was simple: quote a price before starting, show people what's in their pipes, and pick up the phone."
+    ],
+    "signature": "Mike K."
+  },
+  "formEndpoint": "PLACEHOLDER_FORM_ENDPOINT"
+}

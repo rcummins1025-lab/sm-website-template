@@ -1,0 +1,84 @@
+/* CLASSIC TRUST: HVAC, electrical, roofing. Solid serif headings, warm paper, fine rules, a seal. */
+:root{--r:3px;--rb:3px;--rs:3px;--bw:1px;--hd-w:600;--hd-ls:-.018em;--hd-lh:1.06;--h1:clamp(2.5rem,6.2vw,4.4rem);--h2:clamp(1.9rem,4vw,2.9rem);--shadow:0 1px 0 rgba(0,0,0,.04),0 22px 44px -30px rgba(60,40,10,.45)}
+h3{font-weight:600;font-size:1.3rem}
+.btn{font-weight:700;letter-spacing:.01em}
+.eyebrow{font:italic 500 1.12rem/1.3 var(--fd);letter-spacing:0;text-transform:none;color:var(--a-ink)}
+.eyebrow::before{content:"";display:inline-block;width:30px;height:1px;background:currentColor;vertical-align:middle;margin:-2px 12px 0 0}
+.topbar{font-size:.8rem;letter-spacing:.02em}
+.hdr{background:var(--bg);border-bottom:3px double var(--line-strong)}
+.brand-name{font-size:1.3rem}
+.brand-sub{font-style:italic}
+.hdr-phone .ic{border-radius:50%}
+@media (min-width:960px){.hdr-phone span{font-family:var(--fd);font-weight:600;font-size:1.2rem}}
+
+/* hero */
+.kicker{font:italic 500 1.08rem var(--fd);letter-spacing:0;text-transform:none}
+.kicker span+span::before{content:"·";margin:0 .6em}
+.hero-offset h1{color:var(--ink)}
+.hero-offset{border-bottom:1px solid var(--line)}
+.hero-block{background:var(--p);inset:34px -18px -18px 34px}
+.hero-offset .ph{box-shadow:0 30px 60px -36px rgba(40,25,0,.6)}
+.hero-offset .ph-art{min-height:340px;align-items:flex-end}
+.hero-seal{width:132px;height:132px}
+.hero-seal .seal-bg{fill:var(--bg)}
+.hero-offset .rating strong{font-family:var(--fd);font-size:1.1rem}
+
+/* facts: centred numbers between hairlines */
+.trust{background:var(--bg)}
+.facts{text-align:center}
+.facts li{align-items:center}
+.facts strong{font-weight:500;font-size:2.4rem}
+.facts span{font-style:italic;font-family:var(--fd);font-size:1rem}
+@media (min-width:640px){.facts li+li{border-left:1px solid var(--line-strong)}}
+
+/* letter */
+.sec-owner{background:var(--bg)}
+.letter p:first-child::first-letter{float:left;font:600 4.1rem/.8 var(--fd);color:var(--p-ink);padding:6px 10px 0 0}
+.letter p{font-size:1.1rem;line-height:1.75}
+.own-pic .ph{border-radius:50% 50% 3px 3px;border:1px solid var(--line-strong);padding:10px;background:var(--bg)}
+.own-pic .ph-art{border-radius:50% 50% 2px 2px}
+.sig{font-size:2rem;color:var(--ink)}
+
+/* services: columns on a warm band */
+.sec-services{background:var(--alt);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.svc-entry{border-top-color:var(--line-strong)}
+.svc-entry h3{font-size:1.45rem}
+.more{color:var(--a-ink);font-style:italic;font-family:var(--fd);font-weight:500;font-size:1rem}
+.call-link{font-size:1.5rem}
+
+/* reviews */
+.rev{background:#fff;border-color:var(--line)}
+.rev-big{background:var(--dark);border:0;color:#fff;position:relative}
+.rev-big blockquote p{font-weight:400;font-style:normal}
+.rev-big::before{content:"“";position:absolute;right:28px;bottom:-64px;font:600 9rem/1 var(--fd);color:var(--a-on-dark);opacity:.6}
+.rev-big figcaption small,.rev-big figcaption span{color:var(--on-dark-muted)}
+.rev-big .chip{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.rev figcaption strong{font-family:var(--fd);font-size:1.05rem}
+
+/* area: dotted leaders like an old directory */
+.towns{grid-template-columns:1fr}
+.towns a{font-weight:500;border-bottom:1px dotted var(--line-strong)}
+@media (min-width:640px){.towns{grid-template-columns:1fr 1fr;column-gap:40px}}
+.towns em{background:transparent;color:var(--a-ink);border:1px solid currentColor}
+
+.sec-faq{background:var(--alt);border-top:1px solid var(--line)}
+.faq summary h3{font-weight:500;font-size:1.25rem}
+.sec-quote{background:var(--alt)}
+.qcard{border:1px solid var(--line-strong)}
+.cta{position:relative;outline:1px solid rgba(255,255,255,.28);outline-offset:-12px;text-align:left}
+.cta h2{font-weight:500}
+.cta-tel{font-weight:500}
+.step-n{font-style:italic;font-weight:400}
+
+/* light inner-page hero on paper */
+.phero{background:var(--alt);color:var(--muted);border-bottom:3px double var(--line-strong)}
+.phero h1{color:var(--ink)}
+.phero .eyebrow{color:var(--a-ink)}
+.phero .rating{color:var(--ink)}
+.phero .meta-item .ic{color:var(--p-ink)}
+.phero .btn-ghost{color:var(--ink);border-color:var(--line-strong)}
+.phero .btn-ghost:hover{border-color:var(--ink);background:transparent}
+.phero-photo .ph{border:1px solid var(--line-strong);padding:8px;background:var(--bg)}
+.ftr{border-top:6px solid var(--a)}
+.ftr-h{font:italic 500 1.05rem var(--fd);text-transform:none;letter-spacing:0}
+.ph-tag{border-radius:2px}

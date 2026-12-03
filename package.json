@@ -1,0 +1,17 @@
+{
+  "name": "home-service-site-template",
+  "version": "1.0.0",
+  "private": true,
+  "description": "One-config static website template for owner-run home-service shops. Deploys to Cloudflare Pages.",
+  "scripts": {
+    "new": "node scripts/new-client.js",
+    "build": "node scripts/build.js site.config.json --out dist",
+    "mockup": "node scripts/build.js site.config.json --out out-mockup --mockup",
+    "preview": "node scripts/serve.js out-mockup",
+    "preview:dist": "node scripts/serve.js dist",
+    "check": "node scripts/check.js",
+    "examples": "node scripts/build-examples.js",
+    "shots": "python3 scripts/screenshots.py"
+  },
+  "engines": { "node": ">=18" }
+}

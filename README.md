@@ -1,0 +1,231 @@
+# Home-Service Website Template
+
+This folder makes a fast, good-looking website for a small home-service shop
+(HVAC, plumbing, mini-split cleaning, pressure washing, and so on).
+
+You fill in **one file**, `site.config.json`, and the computer builds the whole site.
+Each site gets its own look from the shop's logo colors and a style that fits the trade:
+
+- Home page (big call button, quote form, reviews, services, owner story, recent jobs, towns, FAQ)
+- One page for each service
+- One page for each town ("Heating & Cooling in Williston, VT")
+- Services, Service Areas, About, and Contact / Get a Quote pages
+- Behind-the-scenes info for Google and AI tools (schema, sitemap, robots.txt, llms.txt)
+
+You only need **Node.js** (version 18 or newer). Nothing else has to be installed.
+
+---
+
+## Make a new client site
+
+**1. Make a folder for the client.**
+
+```
+npm run new -- joes-plumbing
+```
+
+This makes `clients/joes-plumbing/` with a `site.config.json` you can fill in.
+
+**2. Fill in the config.** Open `clients/joes-plumbing/site.config.json` and change every value.
+The main ones:
+
+| Field | What to put |
+|---|---|
+| `businessName`, `shortName` | Full name, and a short name for small phone screens |
+| `trade`, `tradeLabel` | Short trade word ("Plumbing") and a friendlier label ("Plumbing & Drains") |
+| `schemaType` | `HVACBusiness`, `Plumber`, `Electrician`, `RoofingContractor`, `HousePainter`, or `HomeAndConstructionBusiness` |
+| `phone`, `email` | Exactly how the shop writes them |
+| `primaryTown`, `state`, `regionName` | Home town, 2-letter state, and the area name ("Chittenden County") |
+| `serviceTowns` | Other towns they serve. Each one gets its own page |
+| `townNotes` | (Optional) one real sentence about a town. Makes town pages better for Google |
+| `services` | Name, `icon`, `short` (1 line), `intro` (2–3 lines), `details` (bullet list), optional `faqs` |
+| `brand` | `logo` (file name), `logoHasName`, and optional `primary` / `accent` colors. Leave the colors empty and they are taken from the logo |
+| `style` | The look: `rugged`, `clean-fresh`, `classic-trust` or `modern-local`. Leave it out and it is picked from the trade (see below) |
+| `layout` | (Optional) Change one part of the look, like `{ "hero": "photo" }`. See "Layouts" below |
+| `photos` | `hero`, `owner`, `truck` file names, and `jobs` (a list of `{ "src": "", "caption": "Water heater swap, Colonie" }`). Empty ones show a drawn placeholder |
+| `about` | `ownerName`, `ownerTitle`, `founded` (year), `note` (2–3 sentences in the owner's voice), `story` (paragraphs for the About page) |
+| `hours` | Days use `Mo Tu We Th Fr Sa Su`. Times use 24-hour, like `"17:00"` |
+| `google` | Link to their Google profile, star rating, and number of reviews |
+| `reviews` | 3–5 real reviews **copied word for word** from Google, with the reviewer's `town` if shown. Remove `"sample": true` |
+| `licenseLine` | Like `"Licensed & insured · MA Lic. #12345"` |
+| `faqs` | 3–6 common questions with short answers |
+| `formEndpoint` | Leave as `PLACEHOLDER_FORM_ENDPOINT` until the form service is set up |
+| `siteUrl` | The real web address, once you know it |
+
+Icon names you can use: `snowflake flame fan wind thermometer droplet wrench pipe tank camera gauge sparkle spray filter vent leaf home bolt shield tag calendar calendarCheck truck users clock`.
+
+**3. Add the logo.** Put the logo file (**PNG or SVG**, not JPG) in the client folder and set `brand.logo` to the file name.
+If the logo already has the business name written in it, set `"logoHasName": true`.
+The site colors come from the logo automatically. To see which colors it found:
+
+```
+node scripts/brand.js clients/joes-plumbing/logo.png
+```
+
+**3b. Add real photos if you have them.** Owner, truck and job photos make the site feel like *their* site.
+Put them in the client folder and list them under `photos`. No photos yet? The site shows drawn
+placeholders in the brand colors (a van with their name on it, an owner outline), and in mockups each one has a small "Add photo" tag.
+
+**4. Build a mockup and look at it.**
+
+```
+npm run mockup -- clients/joes-plumbing
+npm run preview
+```
+
+Open **http://localhost:8080** in your browser. Press `Ctrl + C` to stop.
+The mockup has a yellow **"Preview — not live"** bar and tells Google not to list it.
+
+**5. (Optional) Make the share picture** — the image that shows when you text the link:
+
+```
+python3 scripts/make-og.py clients/joes-plumbing
+```
+
+Then set `"ogImage": "og.png"` in the config. (This needs Python with Playwright.)
+
+**6. Check for problems.**
+
+```
+npm run check -- out-mockup
+```
+
+It tells you if anything is broken (bad schema, missing titles, broken links).
+
+**7. Build the real site** (no preview bar, Google allowed):
+
+```
+node scripts/build.js clients/joes-plumbing --out dist
+```
+
+The finished site is in the `dist` folder.
+
+### Putting it on Cloudflare Pages (later, when the client says yes)
+
+Make a Cloudflare Pages project and use:
+
+- **Build command:** `node scripts/build.js clients/joes-plumbing --out dist`
+- **Output folder:** `dist`
+
+Before going live, make sure `siteUrl`, `formEndpoint` and the reviews are all real.
+
+### Turning on the quote form
+
+The form does **not** send anything until you put a real form address in `formEndpoint`
+(for example from Formspree, Web3Forms or Basin — it must start with `https://`).
+Until then, pressing "Send" just shows a "preview mode" message.
+
+---
+
+## 15-minute mockup checklist
+
+Open the shop's **Google Business Profile** (search their name on Google Maps) and grab:
+
+- [ ] **Name** — exactly as shown on Google *(1 min)*
+- [ ] **Phone number** *(1 min)*
+- [ ] **Town + state**, and the **towns they serve** (look at "Service area" on the profile) *(2 min)*
+- [ ] **Services** — from the profile's Services list or their Facebook page. Pick 4–6 *(3 min)*
+- [ ] **Logo** — right-click the profile picture or Facebook logo and save it *(1 min)*
+- [ ] **Star rating** and **number of reviews** *(1 min)*
+- [ ] **3–5 real reviews** — pick ones that mention a service or a town. Copy the text **exactly**, with the first name and last initial. Remove `"sample": true` *(4 min)*
+- [ ] **Hours** *(1 min)*
+- [ ] **Owner's first name and the year they started** (About section on Google or Facebook) *(1 min)*
+- [ ] **A truck or job photo** from their Google photos, if there's a good one *(optional)*
+
+**Pick the look (1 min):**
+
+1. Leave `style` out at first. It is picked from the trade:
+
+   | Style | Feels like | Picked for |
+   |---|---|---|
+   | `rugged` | Bold tall capital letters, dark textured background, square corners, hazard stripes | Plumbing, drains, septic, excavation, roofing-type heavy work |
+   | `clean-fresh` | Airy, soft rounded shapes, light blue-green backgrounds, wave edges | Mini-split cleaning, duct cleaning, pressure washing, window cleaning |
+   | `classic-trust` | Serif headings, warm paper colors, thin rules, an "Est. 2014" seal | HVAC, heating oil, electrical, chimney |
+   | `modern-local` | Clean bold sans-serif, big phone number, color blocks | Everything else (painting, handyman, landscaping) |
+
+2. If the shop doesn't match the feel (a fancy plumber, a scrappy HVAC guy), change `style` by hand.
+3. **Colors:** leave `brand.primary` and `brand.accent` empty and run the mockup. The terminal shows
+   `colors: primary #1e5a7a (logo)`. If it picked wrong (for example a black-and-white logo), copy
+   the main color off their truck or sign and put it in `brand.primary` like `"#1E5A7A"`.
+   `brand.accent` is the button color. Leave it empty to let the style pick one that goes with the main color.
+4. **Two shops in the same town and trade?** They already get different layouts (picked from the
+   business name) and different colors (from their logos). To push them further apart, give one a
+   different `style`, or set `layout` by hand.
+
+Then:
+
+```
+npm run new -- shop-name
+# fill in clients/shop-name/site.config.json
+npm run mockup -- clients/shop-name
+npm run preview
+```
+
+Look at it on your phone-size browser window too. Done!
+
+**Rules:** never invent reviews, ratings, owner names, or license numbers for a real shop.
+If you don't know something, leave it out.
+
+**Writing tips:** write like the owner talks. Use real town names, streets and years ("off Central Ave since 2011").
+Skip phrases every contractor uses ("quality service", "done right the first time", "your satisfaction is our priority").
+
+### Layouts
+
+Each style has two choices for each part of the home page. The business name picks one, so shops look different
+even with the same style. To choose yourself, add for example `"layout": { "hero": "photo", "services": "list" }`.
+
+| Part | Choices |
+|---|---|
+| `hero` | `split` (text + quote form), `photo` (big photo or drawn van), `offset` (photo on a color block with a seal), `soft` (rounded photo, wave edge) |
+| `services` | `list` (numbered rows), `columns` (two text columns), `tiles` (one big photo tile + smaller tiles), `feature` (one big service + a list) |
+| `reviews` | `feature` (one big quote + small ones), `wall` (mixed sizes), `dark` (three on a dark band) |
+| `owner` | `letter` (a note from the owner with signature), `portrait` (owner photo + quote), `truck` (truck photo with owner photo on top) |
+
+---
+
+## Try the examples
+
+Three **fake** businesses are included so you can see how different they come out:
+
+- `examples/summit-air-hvac`: Summit Air HVAC, Burlington VT. Style `classic-trust`, colors taken from its SVG logo
+- `examples/clearwater-mini-split`: Clearwater Mini-Split Cleaning, Portland ME. Style `clean-fresh`, colors typed in by hand
+- `examples/ridgeline-plumbing`: Ridgeline Plumbing & Drain, Albany NY. Style `rugged`, colors taken from its PNG logo
+
+Their phone numbers are fake (555-01xx), owner names are made up, and their reviews are marked "Sample".
+
+```
+npm run examples        # builds all three into out-examples/
+npm run check -- out-examples/summit-air-hvac out-examples/clearwater-mini-split out-examples/ridgeline-plumbing
+npm run shots           # screenshots into shots/ (needs Python + Playwright)
+```
+
+---
+
+## All commands
+
+| Command | What it does |
+|---|---|
+| `npm run new -- name` | Start a new client folder |
+| `npm run mockup -- clients/name` | Build a preview into `out-mockup/` (banner + noindex) |
+| `npm run preview` | Show `out-mockup/` at http://localhost:8080 |
+| `node scripts/build.js clients/name --out dist` | Build the real site into `dist/` |
+| `npm run build` | Build the default `site.config.json` into `dist/` |
+| `npm run check -- folder` | Check a built site for problems |
+| `npm run examples` | Build the three example sites |
+| `node scripts/brand.js logo.png` | Show the colors found in a logo |
+| `npm run shots` | Take screenshots of the examples |
+
+## What's in the folder
+
+```
+site.config.json          default config (a copy of the fake Summit Air example)
+examples/                 three fake example businesses
+clients/                  your real clients (made by `npm run new`)
+template/styles.css       the layout used by every site
+template/presets/         the four styles (fonts, shapes, colors, decoration)
+template/main.js          menu + quote form behavior
+template/assets/fonts/    self-hosted fonts (free licenses, see LICENSE.txt there)
+scripts/build.js          turns the config into the website
+scripts/brand.js          logo colors, color palette, and the style list
+scripts/make-fonts.py     (developer only) rebuilds the font files
+```

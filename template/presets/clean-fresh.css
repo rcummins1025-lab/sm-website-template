@@ -1,0 +1,83 @@
+/* CLEAN & FRESH: mini-split cleaning, duct cleaning, washing. Airy, rounded, water + air cues. */
+:root{--r:26px;--rb:999px;--rs:14px;--bw:1px;--hd-w:600;--hd-ls:-.012em;--hd-lh:1.08;--h1:clamp(2.5rem,6.6vw,4.4rem);--h2:clamp(1.9rem,4vw,2.8rem);--shadow:0 24px 50px -30px rgba(10,60,70,.35)}
+h3{font-weight:600}
+.btn{font-weight:800}
+.btn-lg{padding:.85em 1.8em}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--p-50);color:var(--p-ink);letter-spacing:.08em;font-size:.76rem}
+.hdr{border-bottom-color:transparent;box-shadow:0 1px 0 var(--line)}
+.brand-name{font-weight:600;font-size:1.2rem}
+.hdr-phone,.hdr-phone .ic{border-radius:50%}
+.menu-btn{border-radius:50%}
+@media (min-width:960px){.nav li a{border-radius:999px;border:0;padding:9px 16px}.nav li a:hover{background:var(--alt)}.nav li a[aria-current="page"]{background:var(--p-50);color:var(--p-ink)}}
+
+/* soft hero */
+.hero-soft{background:var(--alt)}
+.kicker{display:inline-flex;padding:7px 16px;border-radius:999px;background:#fff;color:var(--p-ink);letter-spacing:.06em;font-size:.76rem;box-shadow:0 1px 0 var(--line)}
+.kicker span+span::before{content:"•";opacity:.4}
+.hero-soft h1{color:var(--ink)}
+.hero-soft .ph{border-radius:200px 200px var(--r) var(--r);box-shadow:var(--shadow)}
+.hero-soft .ph-art{min-height:380px;background:linear-gradient(180deg,#fff 0%,var(--p-100) 100%)}
+.hero-soft .art-house{opacity:.35}
+.wave{fill:var(--bg)}
+
+/* air-flow lines: light decoration in hero + cta */
+.hero-soft::before,.cta::after{content:"";position:absolute;width:420px;height:120px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 120' fill='none' stroke='%23000' stroke-opacity='.08' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M10 30h250a26 26 0 1 0-26-26M10 62h340a22 22 0 1 1-22 22M10 94h180'/%3E%3C/svg%3E") no-repeat;pointer-events:none}
+.hero-soft::before{right:-60px;top:30px}
+
+/* services: tiles */
+.tile{background:var(--alt)}
+.tile-big{background:var(--p-50)}
+.tile-big .ph-art{background:linear-gradient(160deg,#fff,var(--p-100))}
+.tile-ic{background:#fff;box-shadow:0 0 0 6px var(--p-50)}
+.art-ic{color:var(--p)}
+
+/* jobs: rounded before/after style photos */
+.jobs .ph-art{background:linear-gradient(160deg,var(--p-50),var(--p-100))}
+.sec-jobs{background:var(--bg)}
+
+/* process */
+.sec-process{background:var(--alt)}
+.step{border-top:0;background:#fff;border-radius:var(--r);padding:26px}
+.step-n{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--p-50);color:var(--p-ink);font-size:1.3rem}
+
+/* reviews */
+.rev{border:0;background:var(--alt)}
+.rev-wall .rev-hi{background:var(--dark);color:#fff}
+.rev-big{background:var(--p-50)}
+.chip{background:#fff}
+
+/* owner */
+.own-pic .ph,.own-pic .ph-art{border-radius:var(--r)}
+.own-portrait .ph{border-radius:200px 200px var(--r) var(--r)}
+.sig{font-size:2.7rem}
+
+/* area: pill towns */
+.towns{display:flex;flex-wrap:wrap;gap:10px}
+.towns a{padding:11px 18px;border:1px solid var(--line-strong);border-radius:999px;font-size:1.02rem}
+.towns a span{margin-left:0}
+.towns li.home a{background:var(--p);color:var(--on-p);border-color:var(--p)}
+.towns li.home a span{color:inherit;opacity:.8}
+.towns em{background:#fff;color:var(--p-ink)}
+
+/* faq */
+.faq{border:0;gap:10px}
+.faq details{border:0;background:var(--alt);border-radius:20px;padding:0 8px}
+.qcard{border-radius:28px}
+.qform input,.qform select,.qform textarea{background:var(--alt);border-color:transparent}
+.sec-quote{background:var(--p-50)}
+.cta{position:relative;overflow:hidden;border-radius:32px}
+.cta::after{right:-40px;bottom:10px;filter:invert(1)}
+.facts strong{color:var(--p-ink)}
+
+/* light inner-page hero */
+.phero{background:var(--alt);color:var(--muted);border-radius:0 0 40px 40px}
+.phero h1{color:var(--ink)}
+.phero .eyebrow{color:var(--p-ink);background:#fff}
+.phero .rating{color:var(--ink)}
+.phero .meta-item .ic{color:var(--p-ink)}
+.phero .btn-ghost{color:var(--ink);border-color:var(--line-strong)}
+.phero .btn-ghost:hover{border-color:var(--ink);background:transparent}
+.phero-photo .ph,.phero-photo .ph-art{border-radius:var(--r)}
+.phero-photo .ph-art{background:linear-gradient(160deg,#fff,var(--p-100))}
+.side-card{border:0}
+.ftr{border-radius:40px 40px 0 0}

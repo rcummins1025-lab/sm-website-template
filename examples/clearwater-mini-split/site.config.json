@@ -1,0 +1,245 @@
+{
+  "_note": "FAKE SAMPLE BUSINESS for demos. Not a real company. Phone numbers use the fake 555-01xx range.",
+  "isSample": true,
+  "businessName": "Clearwater Mini-Split Cleaning",
+  "shortName": "Clearwater",
+  "trade": "Mini-Split Cleaning",
+  "tradeLabel": "Mini-Split Cleaning",
+  "schemaType": "HVACBusiness",
+  "style": "clean-fresh",
+  "layout": {
+    "hero": "soft",
+    "services": "tiles",
+    "reviews": "wall",
+    "owner": "portrait"
+  },
+  "brand": {
+    "logo": "logo.svg",
+    "logoHasName": false,
+    "primary": "#12838F",
+    "accent": "#FF8A5B"
+  },
+  "tagline": "Deep cleaning for ductless heat pumps in Greater Portland.",
+  "heroHeadline": "Your mini-split, washed out and breathing clean.",
+  "heroSubhead": "Mold and dust build up inside ductless units where you can't see. We open them up, rinse the coil and blower wheel, and send you before and after photos.",
+  "servicesTitle": "Four ways we clean",
+  "servicesIntro": "We only work on ductless units. That's the whole business.",
+  "ogImage": "og.png",
+  "photos": {
+    "hero": "",
+    "owner": "",
+    "truck": "",
+    "jobs": [
+      {
+        "src": "",
+        "caption": "Blower wheel before cleaning, Falmouth",
+        "icon": "fan"
+      },
+      {
+        "src": "",
+        "caption": "Same wheel after, Falmouth",
+        "icon": "sparkle"
+      },
+      {
+        "src": "",
+        "caption": "Condenser rinse, Cape Elizabeth",
+        "icon": "droplet"
+      }
+    ]
+  },
+  "jobsTitle": "Before and after, around Portland",
+  "siteUrl": "https://www.example.org",
+  "phone": "(207) 555-0187",
+  "email": "service@example.org",
+  "address": {
+    "street": "",
+    "city": "Portland",
+    "state": "ME",
+    "zip": "04101"
+  },
+  "primaryTown": "Portland",
+  "state": "ME",
+  "regionName": "Greater Portland",
+  "serviceTowns": [
+    "South Portland",
+    "Westbrook",
+    "Falmouth",
+    "Cape Elizabeth",
+    "Scarborough",
+    "Gorham",
+    "Yarmouth"
+  ],
+  "townNotes": {
+    "Cape Elizabeth": "Salt air near the coast is hard on outdoor units, so we rinse and check condensers on every Cape Elizabeth visit."
+  },
+  "responseTime": "We text back within 2 hours.",
+  "yearsInBusiness": 6,
+  "licenseLine": "Fully insured · Maine-based, owner-operated",
+  "hours": [
+    {
+      "days": [
+        "Mo",
+        "Tu",
+        "We",
+        "Th",
+        "Fr"
+      ],
+      "opens": "08:00",
+      "closes": "18:00"
+    },
+    {
+      "days": [
+        "Sa"
+      ],
+      "opens": "09:00",
+      "closes": "14:00"
+    }
+  ],
+  "hoursNote": "",
+  "google": {
+    "profileUrl": "https://www.google.com/maps/search/?api=1&query=Sample+Mini+Split+Cleaning+Portland+ME",
+    "rating": 5.0,
+    "reviewCount": 64
+  },
+  "services": [
+    {
+      "name": "Deep Mini-Split Cleaning",
+      "icon": "sparkle",
+      "short": "Full teardown wash of the indoor head, coil, blower wheel, drain pan and housing.",
+      "intro": "Filters only catch the big stuff. Over time, the coil and blower wheel inside your mini-split collect dust, mold and bacteria. We take the unit apart, wash it out with a bag system, and put it back together spotless.",
+      "details": [
+        "Blower wheel removed and washed",
+        "Coil and drain pan cleaned with safe, low-odor cleaner",
+        "Drain line flushed and tested",
+        "Before & after photos sent to you"
+      ],
+      "faqs": [
+        {
+          "q": "How often should a mini-split be deep cleaned?",
+          "a": "For most homes, once a year. If you have pets, allergies or run the unit year-round, every 6 to 9 months is better."
+        },
+        {
+          "q": "Is it messy?",
+          "a": "No. We use drop cloths and a sealed cleaning bag that hangs under the unit, so the dirty water goes in the bag, not on your wall."
+        }
+      ]
+    },
+    {
+      "name": "Mold & Odor Treatment",
+      "icon": "droplet",
+      "short": "Get rid of the musty, dirty-sock smell for good, not just cover it up.",
+      "intro": "That musty smell when your mini-split turns on is usually mold growing on the blower wheel. We remove it at the source and treat the unit so it stays fresh.",
+      "details": [
+        "Find the source of the smell",
+        "Full blower and coil wash",
+        "Anti-microbial treatment",
+        "Tips to keep it from coming back"
+      ]
+    },
+    {
+      "name": "Outdoor Unit Cleaning",
+      "icon": "fan",
+      "short": "Condenser rinse and check to keep your heat pump efficient all year.",
+      "intro": "Leaves, pollen and salt air build up on the outdoor unit and make it work harder. We clean and inspect it so it heats and cools the way it should.",
+      "details": [
+        "Gentle coil rinse",
+        "Clear debris and check clearance",
+        "Visual check of wiring and line set",
+        "Check for proper mounting and drainage"
+      ]
+    },
+    {
+      "name": "Yearly Maintenance Plan",
+      "icon": "calendarCheck",
+      "short": "One simple yearly visit, priority booking and a discount on every cleaning.",
+      "intro": "Put it on autopilot. We remind you when it's time, show up on schedule, and keep every unit in your home clean and running well.",
+      "details": [
+        "Yearly cleaning reminder and booking",
+        "Priority scheduling",
+        "Discount on every head cleaned",
+        "Service history kept on file"
+      ]
+    }
+  ],
+  "highlights": [
+    "Full teardown, not a spray-and-go",
+    "Drop cloths and a drain bag on every unit",
+    "Before and after photos texted to you"
+  ],
+  "process": [
+    {
+      "title": "Text us a photo",
+      "text": "Snap the unit and the brand sticker. We text back a price within 2 hours."
+    },
+    {
+      "title": "We bag and rinse",
+      "text": "A catch bag goes under the unit. Coil and blower wheel get washed with low-pressure water and a coil-safe cleaner."
+    },
+    {
+      "title": "Photos before we leave",
+      "text": "You get before and after shots of every unit we cleaned."
+    }
+  ],
+  "processTitle": "What a cleaning looks like",
+  "reviews": [
+    {
+      "name": "Sample Reviewer E.",
+      "town": "South Portland",
+      "stars": 5,
+      "sample": true,
+      "text": "The smell in our bedroom was gone the same night. The photos of the blower wheel were honestly gross. Glad it's clean now."
+    },
+    {
+      "name": "Sample Reviewer F.",
+      "town": "Falmouth",
+      "stars": 5,
+      "sample": true,
+      "text": "Neat and careful. They covered the couch and floor and you'd never know they were here."
+    },
+    {
+      "name": "Sample Reviewer G.",
+      "town": "Westbrook",
+      "stars": 5,
+      "sample": true,
+      "text": "Booked the yearly plan after the first visit. They text a reminder every spring."
+    },
+    {
+      "name": "Sample Reviewer H.",
+      "town": "Scarborough",
+      "stars": 5,
+      "sample": true,
+      "text": "Three units cleaned in one morning. Our heat pump bill went down the next month."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Which towns do you serve?",
+      "a": "We serve Portland, South Portland, Westbrook, Falmouth, Cape Elizabeth, Scarborough, Gorham, Yarmouth and nearby towns in Greater Portland, Maine."
+    },
+    {
+      "q": "How long does a cleaning take?",
+      "a": "About 60 to 90 minutes per indoor unit, depending on how dirty it is and how easy it is to reach."
+    },
+    {
+      "q": "Do you clean all brands?",
+      "a": "Yes. Mitsubishi, Fujitsu, Daikin, LG, Gree, Mr. Cool and most other wall-mounted ductless units."
+    },
+    {
+      "q": "Are you insured?",
+      "a": "Yes. We are fully insured and happy to send proof before your appointment."
+    }
+  ],
+  "about": {
+    "ownerName": "Jess Arsenault",
+    "ownerTitle": "Owner & cleaning tech",
+    "founded": 2020,
+    "homeHeading": "One van, one job, done carefully",
+    "quote": "Most mini-splits in Maine have never been opened up. I like being the first one to do it.",
+    "note": "I'm Jess. I clean every unit myself, and I text you the photos before I pack up.",
+    "story": [
+      "Clearwater Mini-Split Cleaning is a one-van, owner-run business in Portland, Maine. We do one thing: clean ductless heat pumps.",
+      "Mini-splits are in half the houses in Portland now, and most have never had a real cleaning. Clearwater started in 2020 to fix that, with clear prices and before and after photos on every job."
+    ]
+  },
+  "formEndpoint": "PLACEHOLDER_FORM_ENDPOINT"
+}

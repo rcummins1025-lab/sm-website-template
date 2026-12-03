@@ -1,0 +1,28 @@
+/* MODERN LOCAL (default): confident grotesk, big type, colour blocks, a local town-name detail. */
+:root{--r:16px;--rb:12px;--rs:10px;--hd-w:700;--hd-ls:-.035em;--hd-lh:1.02;--h1:clamp(2.6rem,7vw,4.9rem);--h2:clamp(1.95rem,4.4vw,3.1rem)}
+h3{letter-spacing:-.015em}
+.eyebrow{color:var(--a-ink)}
+.hero-split{background:var(--dark)}
+.hero-split .hero-txt{position:relative}
+.hero-split .kicker{color:var(--a-on-dark)}
+.hero-split h1{max-width:12em}
+.hero-proof{padding-top:22px;border-top:1px solid rgba(255,255,255,.14)}
+.hero-offset .hero-proof,.hero-soft .hero-proof{border-color:var(--line)}
+.hero-block{background:var(--a)}
+.qcard{box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.facts li{border-left:4px solid var(--a);padding-left:16px}
+.feat{background:var(--p);color:var(--on-p)}
+.feat h3,.feat .ticks li{color:var(--on-p)}
+.feat-k,.feat .more{color:var(--on-p);opacity:.85}
+.feat .ticks .ic{color:var(--on-p)}
+.sec-reviews{background:var(--alt)}
+.rev{border:0}
+.rev-big{background:var(--dark);color:#fff}
+.rev-big figcaption small,.rev-big figcaption span{color:var(--on-dark-muted)}
+.rev-big .chip{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.sec-owner{background:var(--bg)}
+.towns a{font-size:1.25rem}
+.sec-quote{background:var(--p-50)}
+.cta{background:var(--p);color:var(--on-p)}
+.cta h2,.cta-tel,.cta-tel .ic{color:var(--on-p)}
+.cta p{opacity:.85}

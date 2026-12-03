@@ -1,0 +1,254 @@
+{
+  "_note": "FAKE SAMPLE BUSINESS for demos. Not a real company. Phone numbers use the fake 555-01xx range.",
+  "isSample": true,
+  "businessName": "Summit Air HVAC",
+  "shortName": "Summit Air",
+  "trade": "HVAC",
+  "tradeLabel": "Heating & Cooling",
+  "schemaType": "HVACBusiness",
+  "style": "classic-trust",
+  "layout": {
+    "hero": "offset",
+    "services": "columns",
+    "reviews": "feature",
+    "owner": "letter"
+  },
+  "brand": {
+    "logo": "logo.svg",
+    "logoHasName": false,
+    "primary": "",
+    "accent": ""
+  },
+  "tagline": "Heating, cooling and heat pumps for Chittenden County homes.",
+  "heroHeadline": "Warm all winter. Cool all July.",
+  "heroSubhead": "A three-truck heating and cooling shop on the Burlington waterfront side of town. Heat pumps, furnaces, boilers and AC, priced before we start.",
+  "servicesTitle": "What we fix and install",
+  "servicesIntro": "Six things, done by the same three trucks. If it heats or cools a Vermont house, we probably work on it.",
+  "ogImage": "og.png",
+  "photos": {
+    "hero": "",
+    "owner": "",
+    "truck": "",
+    "jobs": [
+      {
+        "src": "",
+        "caption": "Cold-climate heat pump, Williston",
+        "icon": "fan"
+      },
+      {
+        "src": "",
+        "caption": "Oil boiler swap, Shelburne",
+        "icon": "flame"
+      },
+      {
+        "src": "",
+        "caption": "Fall tune-up, Essex Junction",
+        "icon": "calendarCheck"
+      }
+    ]
+  },
+  "jobsTitle": "Recent work in Chittenden County",
+  "siteUrl": "https://www.example.com",
+  "phone": "(802) 555-0142",
+  "email": "hello@example.com",
+  "address": {
+    "street": "",
+    "city": "Burlington",
+    "state": "VT",
+    "zip": "05401"
+  },
+  "primaryTown": "Burlington",
+  "state": "VT",
+  "regionName": "Chittenden County",
+  "serviceTowns": [
+    "South Burlington",
+    "Essex Junction",
+    "Williston",
+    "Shelburne",
+    "Colchester",
+    "Winooski"
+  ],
+  "townNotes": {
+    "Williston": "We service a lot of newer heat pump installs off Route 2A and around Taft Corners.",
+    "Shelburne": "Many Shelburne homes have older oil boilers. We can repair them or help you plan a heat pump upgrade."
+  },
+  "responseTime": "We reply within 1 business hour.",
+  "yearsInBusiness": 12,
+  "licenseLine": "Licensed & fully insured · VT Lic. #SAMPLE-00000",
+  "highlights": [
+    "Flat-rate price before we start",
+    "Most visits booked same week",
+    "Owner on every install"
+  ],
+  "hours": [
+    {
+      "days": [
+        "Mo",
+        "Tu",
+        "We",
+        "Th",
+        "Fr"
+      ],
+      "opens": "07:00",
+      "closes": "17:00"
+    },
+    {
+      "days": [
+        "Sa"
+      ],
+      "opens": "08:00",
+      "closes": "12:00"
+    }
+  ],
+  "hoursNote": "Emergency no-heat calls answered 7 days a week.",
+  "google": {
+    "profileUrl": "https://www.google.com/maps/search/?api=1&query=Sample+HVAC+Burlington+VT",
+    "rating": 4.9,
+    "reviewCount": 127
+  },
+  "reviews": [
+    {
+      "name": "Sample Reviewer A.",
+      "town": "South Burlington",
+      "stars": 5,
+      "sample": true,
+      "text": "Our furnace quit on a Sunday night in January. They were in our basement at 8 the next morning and we had heat by lunch. Fair price, no upsell."
+    },
+    {
+      "name": "Sample Reviewer B.",
+      "town": "Williston",
+      "stars": 5,
+      "sample": true,
+      "text": "Two mini-split heat pumps installed in a day. Neat line sets, and they showed us how to use the remotes before leaving."
+    },
+    {
+      "name": "Sample Reviewer C.",
+      "town": "Colchester",
+      "stars": 5,
+      "sample": true,
+      "text": "Another company quoted us a new AC. Summit found a bad capacitor and fixed it for under $200."
+    },
+    {
+      "name": "Sample Reviewer D.",
+      "town": "Shelburne",
+      "stars": 5,
+      "sample": true,
+      "text": "On time, boots off at the door, and the bill matched the quote exactly."
+    }
+  ],
+  "services": [
+    {
+      "name": "Heat Pump Installation",
+      "icon": "fan",
+      "short": "Cold-climate ductless and ducted heat pumps sized right for Vermont winters.",
+      "intro": "A well-sized cold-climate heat pump can heat your home all winter and cool it all summer. We do a real load calculation, help you pick the right system, and handle the install start to finish.",
+      "details": [
+        "In-home visit and load calculation",
+        "Ductless mini-splits and ducted systems",
+        "Clean line-set runs and tidy wall work",
+        "Help with Efficiency Vermont rebate paperwork",
+        "Walk-through of your new controls"
+      ],
+      "faqs": [
+        {
+          "q": "Will a heat pump really work in a Vermont winter?",
+          "a": "Yes. Modern cold-climate heat pumps keep heating well below zero. Many homes keep their existing furnace or boiler as a backup for the coldest nights."
+        },
+        {
+          "q": "How long does an install take?",
+          "a": "Most single-zone installs take one day. Multi-zone and ducted systems usually take two to three days."
+        }
+      ]
+    },
+    {
+      "name": "Furnace & Boiler Repair",
+      "icon": "flame",
+      "short": "Fast no-heat repairs for gas, oil and propane furnaces and boilers.",
+      "intro": "No heat is an emergency in Vermont. We repair furnaces and boilers of all major brands and carry common parts on the truck so most jobs are fixed in one visit.",
+      "details": [
+        "Gas, oil and propane systems",
+        "Common parts stocked on the truck",
+        "Flat-rate pricing before work starts",
+        "Safety check with every repair"
+      ]
+    },
+    {
+      "name": "AC Repair & Installation",
+      "icon": "snowflake",
+      "short": "Central AC and ductless cooling repaired fast or replaced the right way.",
+      "intro": "When the AC quits in July, we find the real problem, not the most expensive fix. If it's time to replace, we'll show you clear options side by side.",
+      "details": [
+        "Diagnosis of all major brands",
+        "Refrigerant leak checks",
+        "Capacitor, contactor and motor repairs",
+        "Honest repair-or-replace advice"
+      ]
+    },
+    {
+      "name": "Seasonal Tune-Ups",
+      "icon": "calendarCheck",
+      "short": "Spring and fall check-ups that prevent breakdowns and lower your bills.",
+      "intro": "A yearly tune-up catches small problems before they turn into a no-heat call. We clean, test and adjust your system and give you a plain-English report.",
+      "details": [
+        "Full cleaning and safety inspection",
+        "Filter change and airflow check",
+        "Written report with photos",
+        "Priority scheduling for plan members"
+      ]
+    },
+    {
+      "name": "Ductless Mini-Split Service",
+      "icon": "wind",
+      "short": "Repairs, cleaning and maintenance for any brand of mini-split.",
+      "intro": "Mini-splits need care to keep running efficiently. We repair and service all major ductless brands, even if we didn't install them.",
+      "details": [
+        "Error code diagnosis",
+        "Deep coil and blower cleaning",
+        "Drain line clearing",
+        "Remote and wall controller setup"
+      ]
+    },
+    {
+      "name": "Indoor Air Quality",
+      "icon": "leaf",
+      "short": "Filtration, humidifiers and ventilation for cleaner, more comfortable air.",
+      "intro": "Dry winter air, dust and allergies are fixable. We'll test your home and recommend only what will actually make a difference.",
+      "details": [
+        "Whole-home air filtration",
+        "Humidifiers and dehumidifiers",
+        "Fresh-air ventilation (ERV/HRV)",
+        "Duct inspection"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What areas do you serve?",
+      "a": "We serve Burlington, South Burlington, Essex Junction, Williston, Shelburne, Colchester, Winooski and nearby towns in Chittenden County, Vermont."
+    },
+    {
+      "q": "Do you charge for estimates?",
+      "a": "Estimates for new installs are free. For repairs there is a flat diagnostic fee, and we tell you the full price before any work starts."
+    },
+    {
+      "q": "Are you licensed and insured?",
+      "a": "Yes. We are licensed in Vermont and fully insured. We're happy to send proof of insurance before we start."
+    },
+    {
+      "q": "Do you offer emergency service?",
+      "a": "Yes. We answer no-heat calls 7 days a week during the heating season."
+    }
+  ],
+  "about": {
+    "ownerName": "Dana Whitcomb",
+    "ownerTitle": "Owner & lead technician",
+    "founded": 2014,
+    "homeHeading": "Twelve winters on Vermont furnaces",
+    "note": "I started Summit Air with one van and a phone that rang in my kitchen. We have three trucks now, but I still answer that phone most mornings, and I still show up on every install.",
+    "story": [
+      "Summit Air HVAC is a small, owner-run heating and cooling company in Burlington, Vermont. We run three trucks and keep the team small on purpose, so the person who answers the phone knows your system.",
+      "We started in 2014 with one van. Most of our work still comes from neighbors telling neighbors, which keeps us honest about prices and about showing up when we said we would."
+    ]
+  },
+  "formEndpoint": "PLACEHOLDER_FORM_ENDPOINT"
+}

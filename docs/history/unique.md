@@ -1,0 +1,9 @@
+Rework this template so sites look hand-designed and UNIQUE per client, not generic "AI/SaaS" templates. Keep all existing features, SEO, schema, mockup mode, checks.
+
+1. Theme from the brand: add config fields brand.logo, brand.primary, brand.accent (optional). If colors missing, extract dominant colors from the logo file (simple script, no new heavy deps). Derive a full palette (tints, dark/light, contrast-safe text) from it.
+2. Niche style presets chosen by config "style" or trade: e.g. "rugged" (plumbing/septic/excavation: bold condensed type, textured dark, strong edges), "clean-fresh" (mini-split/cleaning: airy, soft rounded, water/air cues), "classic-trust" (HVAC/electrical: solid serif headings, warm neutrals), "modern-local" (default). Each preset changes fonts (self-hosted, distinct pairings), corner radius, section layouts/order, hero layout (split form, full-photo hero, offset photo), button shapes, and decorative details. Two shops in the same trade with different logos must still look clearly different.
+3. Kill AI tells: no gradient-glow blobs, no generic grid backgrounds everywhere, no identical icon-card grids, no em-dash-heavy taglines, no "done right the first time"-type clichés in examples. Favor real photo slots (owner/truck/job photos) with tasteful placeholders, asymmetric layouts, local details (town names, "since 2015", owner name/signature).
+4. Update both FAKE examples to use different presets + logos so they look nothing alike. Add a third fake example (e.g. "Ridgeline Plumbing & Drain, Albany NY", 555 number, rugged preset). All data fake, reviews labelled sample.
+5. README: how to pick a preset/colors in the 15-min mockup checklist.
+
+QA: rebuild all, run npm run check, screenshot home + one service page for each example at 1440x900 and 390x844 into ./shots (delete old), look at every image and fix until each looks premium, distinct, and not AI-generic. No deploy/push. Short plain-English summary.
