@@ -29,3 +29,4 @@ Fill in one `site.config.json` and `node scripts/build.js` builds the whole stat
 
 ## Open PRs (all UNMERGED)
 - Form to Command Center (`feat/form-to-command-center`): consent box, `/api/request` Pages Function, tests.
+- One-step publish (`feat/cloudflare-publish`, stacked on the form PR): `scripts/publish.js`, safe by default, plan only unless `--deploy --yes`.

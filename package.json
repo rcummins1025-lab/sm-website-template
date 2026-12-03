@@ -12,7 +12,8 @@
     "check": "node scripts/check.js",
     "examples": "node scripts/build-examples.js",
     "shots": "python3 scripts/screenshots.py",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "publish:site": "node scripts/publish.js"
   },
   "engines": {
     "node": ">=18"
