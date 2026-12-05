@@ -91,12 +91,20 @@ npm run check -- out-mockup
 ```
 
 It tells you if anything is broken (bad schema, missing titles, broken links).
+On a mockup it also lists any sample content still in it (the example business
+name, sample reviews, example.com, `REPLACE:` text, a fake 555-01xx number) as
+warnings: fine for a preview, but it must be gone before the real site.
 
 **7. Build the real site** (no preview bar, Google allowed):
 
 ```
 node scripts/build.js clients/joes-plumbing --out dist
+npm run check -- dist --config clients/joes-plumbing
 ```
+
+On a real build, any sample content left is a failure (✗ and a non-zero exit),
+with a plain-English list of what to change. `scripts/publish.js --production`
+uses the exact same rules (`scripts/sample-content.js`), so the two never disagree.
 
 The finished site is in the `dist` folder.
 
@@ -232,8 +240,8 @@ npm run shots           # screenshots into shots/ (needs Python + Playwright)
 | `npm run mockup -- clients/name` | Build a preview into `out-mockup/` (banner + noindex) |
 | `npm run preview` | Show `out-mockup/` at http://localhost:8080 |
 | `node scripts/build.js clients/name --out dist` | Build the real site into `dist/` |
-| `npm run build` | Build the default `site.config.json` into `dist/` |
-| `npm run check -- folder` | Check a built site for problems |
+| `npm run build` | Build the default `site.config.json` (the fake Summit Air sample) into `dist/`. `npm run check` then fails on purpose: it is sample content |
+| `npm run check -- folder [--config clients/name]` | Check a built site for problems. A real build that still has sample content fails; a mockup only warns |
 | `npm run examples` | Build the three example sites |
 | `node scripts/brand.js logo.png` | Show the colors found in a logo |
 | `npm run shots` | Take screenshots of the examples |
