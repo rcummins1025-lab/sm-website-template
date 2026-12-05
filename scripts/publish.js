@@ -32,6 +32,7 @@ const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
 const { build, loadConfig, slugify } = require('./build');
+const { sampleContentProblems } = require('./sample-content');
 
 const ROOT = path.resolve(__dirname, '..');
 const SETTING_NAMES = [
@@ -60,18 +61,17 @@ function parseArgs(argv) {
 }
 
 
-/** Things that must be true before the REAL site goes live. Returns a list of plain-English problems. */
+/**
+ * Things that must be true before the REAL site goes live. Returns a list of plain-English problems.
+ * The sample-content rules are shared with scripts/check.js (scripts/sample-content.js), so a site
+ * check.js passes can't fail here for a different reason, and the other way round.
+ */
 function goLiveProblems(c) {
   const p = [];
   if (!c.formLive) p.push('formEndpoint is not set (use "/api/request").');
   if (c.formLive && !c.consent.version) p.push('consent.version is empty: register the consent wording in the Command Center first.');
-  if (/example\./.test(c.siteUrl)) p.push('siteUrl is still example.com.');
-  if (c.isSample || (c.reviews || []).some((r) => r.sample)) p.push('The config still has SAMPLE reviews or isSample. Use real Google reviews, word for word.');
-  const text = JSON.stringify(c, (k, v) => (k.startsWith('_') ? undefined : v));
-  if (/REPLACE:/.test(text)) p.push('Some fields still say "REPLACE:".');
-  if (/PLACEHOLDER/.test(text.replace(/"formEndpoint":"[^"]*"/, ''))) p.push('Some fields still say PLACEHOLDER.');
+  p.push(...sampleContentProblems(c));
   if (!c.logo) p.push('No logo (brand.logo).');
-  if (/(\(\d{3}\)\s*|\b)555[-. ]01\d\d/.test(String(c.phone))) p.push('The phone number is a fake 555-01xx number.');
   return p;
 }
 
@@ -110,7 +110,7 @@ function main(argv, env = process.env, deps = {}) {
   // Build into a folder inside the project (git-ignored). Real build for production, mockup for preview.
   const out = path.join('out-publish', project);
   const { c, outDir, pages } = build({ config: args.target, out, mockup: !production, quiet: true });
-  const check = run('node', [path.join(ROOT, 'scripts', 'check.js'), outDir], { cwd: ROOT });
+  const check = run('node', [path.join(ROOT, 'scripts', 'check.js'), outDir, '--config', path.resolve(args.target)], { cwd: ROOT });
   if (check.status !== 0) throw new Error('npm run check found problems in the built site. Not publishing.');
 
   const branch = production ? 'main' : 'preview';

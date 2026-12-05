@@ -1,6 +1,38 @@
 # STATUS
 
-Last updated: 2026-12-03
+Last updated: 2026-12-05 (after opening the sample-content check PR; not merged)
+
+## Latest task: Dec 5 — check.js fails real builds that still have sample content. Open, NOT merged
+
+Branch `fix/sample-content-check`. Nothing published, deployed or uploaded
+to Cloudflare. Fake businesses only.
+
+### What changed (plain English)
+- New `scripts/sample-content.js`: ONE rule for "is this still demo
+  content?" — `"isSample": true`, sample reviews, example.com address or
+  email, fake 555-01xx phone, `REPLACE:` / `PLACEHOLDER` text, or an example
+  business name (including in the consent wording).
+- `scripts/check.js`: a **real** build that still has sample content now
+  FAILS with a plain-English list of what to change. A **mockup** (noindex +
+  preview banner) passes but prints "! sample content (OK for a mockup, not
+  for the real site)". New `--config` option also checks the config.
+- `scripts/publish.js`: its go-live checks use the same rule, so publish and
+  check can't disagree.
+- Tests: `tests/sample-content.test.mjs` (default config, fresh `npm run new`
+  scaffold, finished fake client, mockup vs real). `npm test`: 37 of 37 pass.
+- New `.github/workflows/ci.yml` (the repo had no CI): runs `npm test` and a
+  mockup build + check on every PR.
+- README steps updated.
+
+### What's left
+- Ryan reviews and merges. Existing client folders that still have sample
+  content will now fail `check` on a real build until fixed (that's the
+  point; mockups are unaffected).
+
+### Risks
+- A real business whose name exactly matches an example business would be
+  flagged; rename the example or adjust the list in `sample-content.js`.
+
 
 ## What this is
 A one-config website template for owner-run home-service shops (HVAC, plumbing, mini-split cleaning, etc.).
